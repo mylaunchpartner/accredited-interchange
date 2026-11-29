@@ -1,0 +1,141 @@
+<!-- Accredited Interchange | Lead Funnel | Step 1 (Lead Form)
+     Loaded by funnels/loader.js. Partner (or the internal team form) comes from the page URL; see partners.json. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{overflow-x:hidden}
+.c-section:has(.acl),.c-row:has(.acl),.c-column:has(.acl),.c-section:has(.acl)>.inner,.c-row:has(.acl)>.inner,.c-column:has(.acl)>.inner{padding:0!important;margin-top:0!important;margin-bottom:0!important;max-width:100%!important}
+.acl{--navy:#1A1B47;--navy2:#122F46;--muted:#6B7090;--indigo:#4F46FF;--green:#3BE08A;--greenD:#10B981;--field:#F5F6FB;--line:#E3E5F0;
+width:100vw;max-width:100vw;position:relative;left:50%;margin-left:-50vw!important;margin-right:0!important;
+background:#FFFFFF;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased;line-height:1.5}
+.acl *{box-sizing:border-box;margin:0;padding:0}
+.acl h1,.acl h3{font-family:"Space Grotesk",Inter,sans-serif}
+.acl .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.acl .top{display:flex;align-items:center;justify-content:space-between;max-width:1120px;margin:0 auto;padding:18px 24px}
+.acl .brand img{height:46px;width:auto;display:block}
+.acl .tag{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--indigo);padding-bottom:6px;border-bottom:3px solid var(--greenD)}
+.acl .hero{background:linear-gradient(100deg,var(--navy) 0%,#181D45 55%,var(--navy2) 100%);color:#fff}
+.acl .hero .wrap{padding-top:44px;padding-bottom:40px;display:flex;gap:32px;align-items:flex-end;justify-content:space-between}
+.acl .hero h1{font-size:44px;line-height:1.08;font-weight:600;letter-spacing:-.02em;color:#fff}
+.acl .hero h1 em{font-style:normal;color:var(--green)}
+.acl .hero p{margin-top:12px;color:#C9CBE6;max-width:560px;font-size:16px}
+.acl .pill{flex-shrink:0;background:var(--green);color:var(--navy);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:9px 18px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.acl .rule{height:6px;background:linear-gradient(90deg,var(--greenD) 0 52%,var(--indigo) 52% 100%)}
+.acl .inner{max-width:760px;margin:0 auto;padding:0 24px}
+.acl .steps{display:flex;margin:28px 0 22px;list-style:none}
+.acl .steps li{flex:1;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--muted)}
+.acl .steps li:not(:last-child)::after{content:"";flex:1;height:2px;background:var(--line);margin:0 12px}
+.acl .steps .dot{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--field);color:var(--muted);border:1px solid var(--line);flex-shrink:0}
+.acl .steps .done{color:var(--navy)}
+.acl .steps .done .dot{background:var(--greenD);color:#fff;border-color:var(--greenD)}
+.acl .steps .done::after{background:var(--greenD)!important}
+.acl .steps .now{color:var(--indigo)}
+.acl .steps .now .dot{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.acl .card{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:26px}
+.acl .card-h{background:var(--navy);color:#fff;padding:18px 20px}
+.acl .card-h h3{font-size:17px;font-weight:600;color:#fff}
+.acl .card-h p{font-size:13px;color:#C9CBE6;margin-top:2px}
+.acl .chk{list-style:none;padding:8px 20px;display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:20px}
+.acl .chk li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;padding:10px 0}
+.acl .chk .n{width:20px;height:20px;border-radius:50%;background:var(--field);border:1px solid var(--line);color:var(--indigo);font-size:11px;font-weight:700;display:grid;place-items:center;flex-shrink:0;margin-top:1px}
+.acl .chk b{display:block;font-weight:600;color:var(--navy)}
+.acl .chk .t{color:var(--muted)}
+.acl .sec{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 20px;background:var(--field);font-size:12.5px;color:var(--muted)}
+.acl .sec span{display:inline-flex;gap:6px;align-items:center}
+.acl .sec svg{width:14px;height:14px;stroke:var(--greenD);fill:none;stroke-width:2}
+.acl .form{width:100%}
+.acl .form iframe{display:block;width:100%;min-height:720px;border:none;background:transparent}
+.acl .acl-foot{background:#1A1B47;color:#C9CBE6;font-size:13px;margin-top:48px}
+.acl .acl-foot .w{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:26px 24px;gap:12px;flex-wrap:wrap}
+.acl .acl-foot b{color:#fff;font-family:"Space Grotesk",Inter,sans-serif;font-weight:600}
+.acl .acl-foot a{color:#3BE08A;text-decoration:none;font-weight:600}
+@media (max-width:760px){
+.acl .chk{grid-template-columns:1fr}
+.acl .chk li{border-bottom:1px solid var(--line)}
+.acl .chk li:last-child{border-bottom:0}
+}
+@media (max-width:640px){
+.acl .wrap{padding:0 18px}
+.acl .top{padding:14px 18px}
+.acl .inner{padding:0 18px}
+.acl .brand img{height:36px}
+.acl .tag{display:none}
+.acl .hero .wrap{flex-direction:column;align-items:flex-start;gap:18px;padding-top:30px;padding-bottom:28px}
+.acl .hero h1{font-size:31px}
+.acl .hero p{font-size:15px}
+.acl .steps li{font-size:0;gap:0}
+.acl .steps .now{font-size:12px;gap:8px}
+.acl .sec{display:none}
+.acl .acl-foot .w{flex-direction:column;align-items:flex-start;padding:22px 18px}
+}
+</style>
+<div class="acl">
+<div class="top">
+<a class="brand" href="https://accreditedinterchange.com"><img src="https://files.leadconnectorhq.com/file/6aecb6b931d623e532d44347/accredited-logo-lockup.png" alt="Accredited Interchange"></a>
+<div class="tag">Channel Partner &middot; Lead Form</div>
+</div>
+<header class="hero">
+<div class="wrap">
+<div>
+<h1>Send us a <em>merchant</em></h1>
+<p>Share the merchant's details below. We'll confirm by email that the lead is in our pipeline, and Eric will reach out to the merchant directly.</p>
+</div>
+<span class="pill" id="acl-pill">Channel Partner</span>
+</div>
+<div class="rule"></div>
+</header>
+<div class="inner">
+<ol class="steps">
+<li class="now"><span class="dot">1</span>Submit lead</li>
+<li><span class="dot">2</span>Confirmation</li>
+<li><span class="dot">3</span>Outreach</li>
+<li><span class="dot">4</span>Boarding</li>
+</ol>
+<div class="card">
+<div class="card-h">
+<h3>What happens next</h3>
+<p>About 2 minutes to fill out</p>
+</div>
+<ul class="chk">
+<li><span class="n">1</span><div><b>You send the lead</b><span class="t">Business, contact and monthly volume.</span></div></li>
+<li><span class="n">2</span><div><b>We confirm it</b><span class="t">You get an email with the lead details.</span></div></li>
+<li><span class="n">3</span><div><b>Eric reaches out</b><span class="t">He contacts the merchant directly.</span></div></li>
+</ul>
+<div class="sec">
+<span><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Lead goes straight to our pipeline</span>
+<span><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>Confirmation emailed to you</span>
+<span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Questions? Eric is here to help</span>
+</div>
+</div>
+<div class="form" id="acl-form"></div>
+</div>
+<footer class="acl-foot">
+<div class="w">
+<p><b>Accredited Interchange, LLC</b><br>Channel Partner Program &middot; Lead form</p>
+<a href="https://accreditedinterchange.com">accreditedinterchange.com</a>
+</div>
+</footer>
+</div>
+<script>
+(function(){
+var A=window.ACL||{},p=A.partner||{},d=document,q=function(s){return d.querySelector(".acl "+s)},x=function(s,h){var e=q(s);if(e)e.innerHTML=h};
+var pill=d.getElementById("acl-pill");
+if(A.internal){
+  x(".tag","Internal &middot; Lead Form");
+  if(pill)pill.innerHTML="Internal &middot; Accredited Team";
+  x(".hero h1","Add a <em>merchant</em>");
+  x(".hero p","Found a merchant we should be working with? Add them here and they go straight into the pipeline. You'll get a confirmation email once it's in.");
+  var T=[["You add the lead","Who found it, plus business, contact and volume."],["It's logged","Contact, opportunity and note are created."],["You get a confirmation","An email with the lead details."]];
+  var L=d.querySelectorAll(".acl .chk li");
+  for(var i=0;i<L.length&&i<3;i++){L[i].querySelector("b").textContent=T[i][0];L[i].querySelector(".t").textContent=T[i][1];}
+  var S=d.querySelectorAll(".acl .sec span");if(S[2])S[2].remove();
+  x(".acl-foot p","<b>Accredited Interchange, LLC</b><br>Internal team &middot; Lead form");
+}else if(pill){pill.textContent="Partner · "+p.label;}
+var f=d.createElement("iframe");
+var a={src:"https://api.leadconnectorhq.com/widget/form/"+p.form,id:"inline-"+p.form,"data-layout":"{'id':'INLINE'}","data-trigger-type":"alwaysShow","data-trigger-value":"","data-activation-type":"alwaysActivated","data-activation-value":"","data-deactivation-type":"neverDeactivate","data-deactivation-value":"","data-form-name":p.formName,"data-height":"720","data-layout-iframe-id":"inline-"+p.form,"data-form-id":p.form,title:(p.formName||"").replace("(Accred) ","")};
+for(var k in a){f.setAttribute(k,a[k]);}
+d.getElementById("acl-form").appendChild(f);
+var s=d.createElement("script");s.src="https://link.msgsndr.com/js/form_embed.js";d.body.appendChild(s);
+})();
+</script>

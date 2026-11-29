@@ -31,6 +31,21 @@ Page titles and meta descriptions are set in GHL (builder → SEO & AI search op
 
 Preview a GHL page before the domain points to it: `https://sites.leadconnectorhq.com/preview/<GHL page ID>?notrack=true`
 
+## Lead funnels (channel partners + internal team)
+
+The partner lead funnels (`/partner-lead-<slug>` and `/partner-lead-<slug>-received`) and the internal team funnel (`/internal-lead`, `/internal-lead-received`) live in `funnels/`. Every one of those GHL funnel pages holds the same embed:
+
+```html
+<div id="acl-root"></div>
+<script src="https://mylaunchpartner.github.io/accredited-interchange/funnels/loader.js"></script>
+```
+
+- `funnels/loader.js` reads the page URL, picks the partner from `funnels/partners.json`, and loads `funnels/lead-form.html` (step 1) or `funnels/lead-received.html` (any URL with `-received`).
+- `funnels/partners.json`: one entry per partner slug with the GHL form ID, form name and badge label. The `internal` entry is the Accredited Team form.
+- The internal wording (badge, headline, checklist, footer) is in the script at the bottom of each HTML file, under `if (A.internal)`.
+- **Adding a partner:** create the GHL form, add the slug to `partners.json`, then clone a partner funnel in GHL and set its step paths to `/partner-lead-<slug>` and `/partner-lead-<slug>-received`. The embed stays the same.
+- **Preview:** `https://mylaunchpartner.github.io/accredited-interchange/funnels/?acl-path=/partner-lead-attestly` (any funnel path works, e.g. `/internal-lead-received`).
+
 ## Shared parts
 
 The header, footer and contact block are shared across every page. Edit them once here:
