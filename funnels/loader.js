@@ -55,10 +55,13 @@
     if (!internal) {
       // /partner-lead-<slug>, /partner-lead-<slug>-received, /partner-lead-<slug>-received-page, ...
       var seg = (path.match(/partner-lead-([a-z0-9-]+)/) || [])[1] || '';
-      slug = 'billy';
+      slug = '';
       Object.keys(partners).forEach(function (k) {
-        if (k !== 'internal' && (seg === k || seg.indexOf(k + '-') === 0)) slug = k;
+        // longest match wins, so "red-line-bio" beats a shorter slug that is also a prefix
+        if (k !== 'internal' && (seg === k || seg.indexOf(k + '-') === 0) && k.length > slug.length) slug = k;
       });
+      // Unknown partner link: never fall back to another partner's form (leads would be credited to them)
+      if (!slug) throw new Error('No partner in partners.json for "' + seg + '". Add it, then reload.');
     }
     window.ACL = { slug: slug, partner: partners[slug], internal: internal, received: received, partners: partners };
     mount.innerHTML = res[1];

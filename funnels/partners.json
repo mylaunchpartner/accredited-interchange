@@ -1,62 +1,67 @@
 {
   "billy": {
     "form": "8iwFR4NHUwReHI6ROLWr",
-    "formName": "(Accred) Channel Lead - Billy Ruehlmann",
+    "formName": "(IP) Channel Lead - Billy Ruehlmann",
     "label": "Billy Ruehlmann"
   },
   "attestly": {
     "form": "ZqoVWruKU4FMHoyuF1dL",
-    "formName": "(Accred) Channel Lead - Attestly - Kaseton Farris",
+    "formName": "(IP) Channel Lead - Attestly - Kaseton Farris",
     "label": "Attestly"
   },
   "vera-solution": {
     "form": "acF9nXtU0TgomkeTOaqE",
-    "formName": "(Accred) Channel Lead - Vera Solution - Emilio",
+    "formName": "(IP) Channel Lead - Vera Solution - Emilio",
     "label": "Vera Solution"
   },
   "matt-farah": {
     "form": "cz41bMXhWwb51HqgAdQq",
-    "formName": "(Accred) Channel Lead - Matt Goldstone and Farah Hallak",
+    "formName": "(IP) Channel Lead - Matt Goldstone and Farah Hallak",
     "label": "Matt & Farah"
   },
   "amino-marketing": {
     "form": "uQ4k8bYtBjjVB3Idpiv6",
-    "formName": "(Accred) Channel Lead - Amino Marketing - Hassaan",
+    "formName": "(IP) Channel Lead - Amino Marketing - Hassaan",
     "label": "Amino Marketing"
   },
   "stonegate": {
     "form": "bjDmfrWFrqlHIktxkn9F",
-    "formName": "(Accred) Channel Lead - Stonegate Systems - Zane",
+    "formName": "(IP) Channel Lead - Stonegate Systems - Zane",
     "label": "Stonegate Systems"
   },
   "peptide-marketing-co": {
     "form": "RTXdF4D1E0Gh8cJ24QjD",
-    "formName": "(Accred) Channel Lead - Peptide Marketing Co - Alec Beckham",
+    "formName": "(IP) Channel Lead - Peptide Marketing Co - Alec Beckham",
     "label": "Peptide Marketing Co"
   },
   "invasive-media": {
     "form": "8JjPcyXmSkdwUMmQWakf",
-    "formName": "(Accred) Channel Lead - Invasive Media - Bryan",
+    "formName": "(IP) Channel Lead - Invasive Media - Bryan",
     "label": "Invasive Media"
   },
   "red-line-bio": {
     "form": "rqcm5bKhmvVNWRFT6W63",
-    "formName": "(Accred) Channel Lead - Red Line Bio - Kyle Bentley",
+    "formName": "(IP) Channel Lead - Red Line Bio - Kyle Bentley",
     "label": "Red Line Bio"
   },
   "testament": {
     "form": "Iki5ExlAGzYSQKxx0rBJ",
-    "formName": "(Accred) Channel Lead - Testament Technologies - Austin G.",
+    "formName": "(IP) Channel Lead - Testament Technologies - Austin G.",
     "label": "Testament Technologies"
   },
   "22ten": {
     "form": "VwUC8cOVH9vWiqCaKqbY",
-    "formName": "(Accred) Channel Lead - 22Ten Collective - Brett Dimick",
+    "formName": "(IP) Channel Lead - 22Ten Collective - Brett Dimick",
     "label": "22Ten Collective"
+  },
+  "template": {
+    "form": "T3FL6Y88gRSOuVg5sjz3",
+    "formName": "(IP) Channel Lead - TEMPLATE - Duplicate Me",
+    "label": "TEMPLATE - not a live partner"
   },
   "internal": {
     "form": "yC58M2YYGUbAfVvA4JMa",
-    "formName": "(Accred) Internal Lead - Accredited Team",
+    "formName": "(IP) Internal Lead - Accredited Team",
     "label": "Accredited Team"
   }
 }
