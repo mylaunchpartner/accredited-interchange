@@ -1,0 +1,147 @@
+<!-- Accredited Interchange | Application documents (v2) | Upload page (accreditedinterchange.com/application-documents)
+     Loaded by funnels/loader.js. One page for both programs. The link carries opp_id, program and business
+     (built by the Team Hub). The page asks the Team Hub what this business still needs and which answers it
+     already gave, then embeds the GHL form "App Docs Upload (v2)" (ae5COLRND98GRplbcQ8z) with those prefilled.
+     Never name a bank or processor on this page. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{overflow-x:hidden;max-width:100%}
+.c-section:has(.acd),.c-row:has(.acd),.c-column:has(.acd),.c-section:has(.acd)>.inner,.c-row:has(.acd)>.inner,.c-column:has(.acd)>.inner{padding:0!important;margin-top:0!important;margin-bottom:0!important;max-width:100%!important}
+.acd{--navy:#1A1B47;--navy2:#122F46;--muted:#6B7090;--indigo:#4F46FF;--green:#3BE08A;--greenD:#10B981;--field:#F5F6FB;--line:#E3E5F0;--red:#DC2626;--amber:#B45309;
+width:100vw;max-width:100vw;position:relative;left:50%;margin-left:-50vw!important;margin-right:0!important;overflow-x:hidden;
+background:#FFFFFF;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;line-height:1.5}
+.acd *{box-sizing:border-box;margin:0;padding:0}
+.acd h1,.acd h3{font-family:"Space Grotesk",Inter,sans-serif}
+.acd .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.acd .top{display:flex;align-items:center;justify-content:space-between;max-width:1120px;margin:0 auto;padding:18px 24px}
+.acd .brand img{height:46px;width:auto;display:block;max-width:60vw}
+.acd .tag{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--indigo);padding-bottom:6px;border-bottom:3px solid var(--greenD)}
+.acd .hero{background:linear-gradient(100deg,var(--navy) 0%,#181D45 55%,var(--navy2) 100%);color:#fff}
+.acd .hero .wrap{padding-top:44px;padding-bottom:40px;display:flex;gap:32px;align-items:flex-end;justify-content:space-between}
+.acd .hero h1{font-size:44px;line-height:1.08;font-weight:600;letter-spacing:-.02em;color:#fff}
+.acd .hero h1 em{font-style:normal;color:var(--green)}
+.acd .hero p{margin-top:12px;color:#C9CBE6;max-width:560px;font-size:16px}
+.acd .pill{flex-shrink:0;max-width:100%;background:var(--green);color:var(--navy);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:9px 18px;border-radius:999px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acd .rule{height:6px;background:linear-gradient(90deg,var(--greenD) 0 52%,var(--indigo) 52% 100%)}
+.acd .inner{max-width:760px;margin:0 auto;padding:0 24px}
+.acd .card{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:28px 0 26px}
+.acd .card-h{background:var(--navy);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.acd .card-h h3{font-size:17px;font-weight:600;color:#fff}
+.acd .card-h p{font-size:13px;color:#C9CBE6;margin-top:2px}
+.acd .count{font-family:"Space Grotesk",Inter,sans-serif;font-size:22px;font-weight:700;color:var(--green);white-space:nowrap}
+.acd .bar{height:8px;background:var(--line)}
+.acd .bar i{display:block;height:100%;width:0;background:var(--greenD);transition:width .4s}
+.acd .list{list-style:none;padding:6px 20px 10px;display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.acd .list li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;padding:9px 0;border-bottom:1px solid var(--line);min-width:0}
+.acd .list li span:first-child{min-width:0;overflow-wrap:anywhere}
+.acd .st{flex-shrink:0;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.acd .st.in{background:#E7F8F0;color:#047857}
+.acd .st.needed{background:#FEF2F2;color:var(--red)}
+.acd .st.if{background:#FEF7E6;color:var(--amber)}
+.acd .st.nn,.acd .st.opt{background:var(--field);color:var(--muted)}
+.acd .note{padding:12px 20px;background:var(--field);font-size:13px;color:var(--muted)}
+.acd .note b{color:var(--navy)}
+.acd .form{width:100%}
+.acd .form iframe{display:block;width:100%;min-height:900px;border:none;background:transparent}
+.acd .stop{border:1px solid var(--line);border-left:4px solid var(--indigo);border-radius:12px;padding:20px;margin:28px 0;background:var(--field);font-size:15px}
+.acd .stop h3{font-size:18px;margin-bottom:6px}
+.acd .stop a{color:var(--indigo);font-weight:600}
+.acd .acd-foot{background:#1A1B47;color:#C9CBE6;font-size:13px;margin-top:48px}
+.acd .acd-foot .w{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:26px 24px;gap:12px;flex-wrap:wrap}
+.acd .acd-foot b{color:#fff;font-family:"Space Grotesk",Inter,sans-serif;font-weight:600}
+.acd .acd-foot a{color:#3BE08A;text-decoration:none;font-weight:600}
+@media (max-width:760px){.acd .list{grid-template-columns:1fr}}
+@media (max-width:640px){
+.acd .wrap,.acd .inner{padding:0 16px}
+.acd .top{padding:14px 16px}
+.acd .brand img{height:34px}
+.acd .tag{display:none}
+.acd .hero .wrap{flex-direction:column;align-items:flex-start;gap:16px;padding-top:28px;padding-bottom:26px}
+.acd .hero h1{font-size:30px}
+.acd .hero p{font-size:15px}
+.acd .card-h{padding:16px}
+.acd .list{padding:4px 16px 8px}
+.acd .note{padding:12px 16px}
+.acd .acd-foot .w{flex-direction:column;align-items:flex-start;padding:22px 16px}
+}
+</style>
+<div class="acd">
+<div class="top">
+<a class="brand" href="https://accreditedinterchange.com"><img src="https://files.leadconnectorhq.com/file/6aecb6b931d623e532d44347/accredited-logo-lockup.png" alt="Accredited Interchange"></a>
+<div class="tag">Application &middot; Documents</div>
+</div>
+<header class="hero">
+<div class="wrap">
+<div>
+<h1>Upload your <em>documents</em></h1>
+<p>Add whatever you have ready now. You can come back with this same link any time to add the rest.</p>
+</div>
+<span class="pill" id="acd-biz" hidden></span>
+</div>
+<div class="rule"></div>
+</header>
+<div class="inner">
+<div class="card" id="acd-card" hidden>
+<div class="card-h"><div><h3>Your checklist</h3><p id="acd-sub">What we have and what we still need</p></div><div class="count" id="acd-count"></div></div>
+<div class="bar"><i id="acd-bar"></i></div>
+<ul class="list" id="acd-list"></ul>
+<div class="note"><b>Tip:</b> Files can be PDF, JPG or PNG. Upload each document in its own box so we can match it to your file.</div>
+</div>
+<div class="stop" id="acd-stop" hidden>
+<h3>This upload link isn't active</h3>
+<p>Please use the upload button in the most recent email we sent you, or reply to that email and our team will send you a fresh link.</p>
+<p style="margin-top:10px">Questions? Email <a href="mailto:support@accreditedpci.com">support@accreditedpci.com</a>.</p>
+</div>
+<div class="form" id="acd-form"></div>
+</div>
+<footer class="acd-foot">
+<div class="w">
+<p><b>Accredited Interchange, LLC</b><br>Application documents</p>
+<a href="mailto:support@accreditedpci.com">support@accreditedpci.com</a>
+</div>
+</footer>
+</div>
+<script>
+(function(){
+var HUB="https://team.accreditedinterchange.com/public/app-docs",FORM="ae5COLRND98GRplbcQ8z";
+var d=document,q=new URLSearchParams(location.search),opp=(q.get("opp_id")||"").trim();
+var $=function(id){return d.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+try{if(opp){sessionStorage.setItem("acd_opp",opp);sessionStorage.setItem("acd_link",location.href);}}catch(e){}
+var biz=q.get("business");
+if(biz){$("acd-biz").textContent=biz;$("acd-biz").hidden=false;}
+var LBL={in:"Received",needed:"Still needed","if":"If it applies","not-needed":"Not needed",optional:"Optional"};
+var CLS={in:"in",needed:"needed","if":"if","not-needed":"nn",optional:"opt"};
+function render(s){
+  if(s.business){$("acd-biz").textContent=s.business;$("acd-biz").hidden=false;}
+  $("acd-count").textContent=s.received+" of "+s.total;
+  $("acd-bar").style.width=(s.total?Math.round(s.received/s.total*100):0)+"%";
+  var need=s.items.filter(function(i){return i.state==="needed"}).length;
+  $("acd-sub").textContent=need?need+" item"+(need===1?"":"s")+" still needed":"Nothing required is missing";
+  $("acd-list").innerHTML=s.items.map(function(i){
+    var lab=i.intake&&i.state!=="in"?i.label+" (separate form)":i.label;
+    return '<li><span>'+esc(lab)+'</span><span class="st '+CLS[i.state]+'">'+LBL[i.state]+'</span></li>';
+  }).join("");
+  $("acd-card").hidden=false;
+}
+function embed(ans){
+  var p=new URLSearchParams(location.search);
+  if(ans){if(ans.cards&&!p.get("cards"))p.set("cards",ans.cards);if(ans.license&&!p.get("license"))p.set("license",ans.license);}
+  var f=d.createElement("iframe");
+  var a={src:"https://api.leadconnectorhq.com/widget/form/"+FORM+"?"+p.toString(),id:"inline-"+FORM,"data-layout":"{'id':'INLINE'}","data-trigger-type":"alwaysShow","data-trigger-value":"","data-activation-type":"alwaysActivated","data-activation-value":"","data-deactivation-type":"neverDeactivate","data-deactivation-value":"","data-form-name":"App Docs Upload (v2)","data-height":"1400","data-layout-iframe-id":"inline-"+FORM,"data-form-id":FORM,title:"Upload your documents"};
+  for(var k in a)f.setAttribute(k,a[k]);
+  $("acd-form").appendChild(f);
+  var s=d.createElement("script");s.src="https://link.msgsndr.com/js/form_embed.js";d.body.appendChild(s);
+}
+function stop(){$("acd-stop").hidden=false;}
+if(!opp){stop();return;}
+var done=false,timer=setTimeout(function(){if(!done){done=true;embed(null);}},6000); // hub slow: still let them upload
+fetch(HUB+"?opp="+encodeURIComponent(opp),{cache:"no-store"}).then(function(r){return r.json()}).then(function(s){
+  if(done)return;done=true;clearTimeout(timer);
+  if(!s||s.ok===false){stop();return;}
+  render(s);embed(s.answers);
+}).catch(function(){if(!done){done=true;clearTimeout(timer);embed(null);}});
+})();
+</script>

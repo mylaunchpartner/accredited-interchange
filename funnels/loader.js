@@ -47,6 +47,22 @@
     }, Promise.resolve());
   }
 
+  // v2 application documents (Dec 9, 2026): /application-documents and /application-documents-received.
+  // One page for every merchant, no partner lookup; the page itself reads the business from the Team Hub.
+  if (/^\/application-documents/.test(path)) {
+    get(received ? 'app-docs-received.html' : 'app-docs.html').then(function (r) { return r.text(); }).then(function (html) {
+      mount.innerHTML = html;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { clearTimeout(revealTimer); reveal(); }); });
+      return runScripts(mount);
+    }).catch(function (err) {
+      if (window.console) console.error('[ACL loader]', err);
+      clearTimeout(revealTimer); reveal();
+      mount.innerHTML = '<p style="padding:80px 24px;text-align:center;font:16px/1.6 -apple-system,sans-serif;color:#0F1222">' +
+        'Sorry, this page didn’t load. Please refresh, or email <a href="mailto:support@accreditedpci.com">support@accreditedpci.com</a>.</p>';
+    });
+    return;
+  }
+
   Promise.all([
     get('partners.json').then(function (r) { return r.json(); }),
     get(received ? 'lead-received.html' : 'lead-form.html').then(function (r) { return r.text(); })

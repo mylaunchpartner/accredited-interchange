@@ -1,0 +1,138 @@
+<!-- Accredited Interchange | Application documents (v2) | Thank-you page (accreditedinterchange.com/application-documents-received)
+     Loaded by funnels/loader.js. The form "App Docs Upload (v2)" redirects here with ?first_name=…&opp_id=….
+     The page tells the Team Hub "documents were just submitted" (the hub reads everything from GHL itself and runs
+     every safety check; the 15-minute sweep is the backstop), then shows the updated checklist once it is stamped.
+     Never name a bank or processor on this page. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{overflow-x:hidden;max-width:100%}
+.c-section:has(.acd),.c-row:has(.acd),.c-column:has(.acd),.c-section:has(.acd)>.inner,.c-row:has(.acd)>.inner,.c-column:has(.acd)>.inner{padding:0!important;margin-top:0!important;margin-bottom:0!important;max-width:100%!important}
+.acd{--navy:#1A1B47;--navy2:#122F46;--muted:#6B7090;--indigo:#4F46FF;--green:#3BE08A;--greenD:#10B981;--field:#F5F6FB;--line:#E3E5F0;--red:#DC2626;--amber:#B45309;
+width:100vw;max-width:100vw;position:relative;left:50%;margin-left:-50vw!important;margin-right:0!important;overflow-x:hidden;
+background:#FFFFFF;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;line-height:1.5}
+.acd *{box-sizing:border-box;margin:0;padding:0}
+.acd h1,.acd h3{font-family:"Space Grotesk",Inter,sans-serif}
+.acd .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.acd .top{display:flex;align-items:center;justify-content:space-between;max-width:1120px;margin:0 auto;padding:18px 24px}
+.acd .brand img{height:46px;width:auto;display:block;max-width:60vw}
+.acd .tag{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--indigo);padding-bottom:6px;border-bottom:3px solid var(--greenD)}
+.acd .hero{background:linear-gradient(100deg,var(--navy) 0%,#181D45 55%,var(--navy2) 100%);color:#fff}
+.acd .hero .wrap{padding-top:44px;padding-bottom:40px}
+.acd .hero h1{font-size:44px;line-height:1.08;font-weight:600;letter-spacing:-.02em;color:#fff}
+.acd .hero h1 em{font-style:normal;color:var(--green)}
+.acd .hero p{margin-top:12px;color:#C9CBE6;max-width:600px;font-size:16px}
+.acd .rule{height:6px;background:linear-gradient(90deg,var(--greenD) 0 52%,var(--indigo) 52% 100%)}
+.acd .inner{max-width:760px;margin:0 auto;padding:0 24px}
+.acd .card{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:28px 0 22px}
+.acd .card-h{background:var(--navy);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.acd .card-h h3{font-size:17px;font-weight:600;color:#fff}
+.acd .card-h p{font-size:13px;color:#C9CBE6;margin-top:2px}
+.acd .count{font-family:"Space Grotesk",Inter,sans-serif;font-size:22px;font-weight:700;color:var(--green);white-space:nowrap}
+.acd .bar{height:8px;background:var(--line)}
+.acd .bar i{display:block;height:100%;width:0;background:var(--greenD);transition:width .4s}
+.acd .list{list-style:none;padding:6px 20px 10px;display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.acd .list li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;padding:9px 0;border-bottom:1px solid var(--line);min-width:0}
+.acd .list li span:first-child{min-width:0;overflow-wrap:anywhere}
+.acd .st{flex-shrink:0;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.acd .st.in{background:#E7F8F0;color:#047857}
+.acd .st.needed{background:#FEF2F2;color:var(--red)}
+.acd .st.if{background:#FEF7E6;color:var(--amber)}
+.acd .st.nn,.acd .st.opt{background:var(--field);color:var(--muted)}
+.acd .wait{display:flex;gap:12px;align-items:center;padding:18px 20px;font-size:14px;color:var(--muted)}
+.acd .spin{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--indigo);animation:acdspin .9s linear infinite;flex-shrink:0}
+@keyframes acdspin{to{transform:rotate(360deg)}}
+.acd .btn{display:inline-block;background:var(--indigo);color:#fff;font-weight:700;font-size:15px;padding:14px 22px;border-radius:10px;text-decoration:none}
+.acd .save{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--field);font-size:14px;margin:22px 0}
+.acd .save b{color:var(--navy)}
+.acd .acd-foot{background:#1A1B47;color:#C9CBE6;font-size:13px;margin-top:48px}
+.acd .acd-foot .w{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:26px 24px;gap:12px;flex-wrap:wrap}
+.acd .acd-foot b{color:#fff;font-family:"Space Grotesk",Inter,sans-serif;font-weight:600}
+.acd .acd-foot a{color:#3BE08A;text-decoration:none;font-weight:600}
+@media (max-width:760px){.acd .list{grid-template-columns:1fr}}
+@media (max-width:640px){
+.acd .wrap,.acd .inner{padding:0 16px}
+.acd .top{padding:14px 16px}
+.acd .brand img{height:34px}
+.acd .tag{display:none}
+.acd .hero .wrap{padding-top:28px;padding-bottom:26px}
+.acd .hero h1{font-size:30px}
+.acd .hero p{font-size:15px}
+.acd .card-h{padding:16px}
+.acd .list{padding:4px 16px 8px}
+.acd .btn{display:block;text-align:center}
+.acd .acd-foot .w{flex-direction:column;align-items:flex-start;padding:22px 16px}
+}
+</style>
+<div class="acd">
+<div class="top">
+<a class="brand" href="https://accreditedinterchange.com"><img src="https://files.leadconnectorhq.com/file/6aecb6b931d623e532d44347/accredited-logo-lockup.png" alt="Accredited Interchange"></a>
+<div class="tag">Application &middot; Documents</div>
+</div>
+<header class="hero">
+<div class="wrap">
+<h1 id="acd-h">Thank you, we've <em>got it</em></h1>
+<p>Your documents are in. We'll email you a summary of what we received and anything still needed.</p>
+</div>
+<div class="rule"></div>
+</header>
+<div class="inner">
+<div class="card">
+<div class="card-h"><div><h3>Your checklist</h3><p id="acd-sub">Updating with what you just sent</p></div><div class="count" id="acd-count"></div></div>
+<div class="bar"><i id="acd-bar"></i></div>
+<div class="wait" id="acd-wait"><span class="spin"></span><span>Matching your files to your application. This takes about a minute.</span></div>
+<ul class="list" id="acd-list" hidden></ul>
+</div>
+<p id="acd-more" hidden><a class="btn" id="acd-again" href="#">Upload more documents</a></p>
+<div class="save"><b>Please save our updates address: support@mail.accreditedpci.com</b><br>Add it to your contacts so our emails reach your inbox. If one lands in spam, open it and click "Report not spam".</div>
+</div>
+<footer class="acd-foot">
+<div class="w">
+<p><b>Accredited Interchange, LLC</b><br>Application documents</p>
+<a href="mailto:support@accreditedpci.com">support@accreditedpci.com</a>
+</div>
+</footer>
+</div>
+<script>
+(function(){
+var HUB="https://team.accreditedinterchange.com/public/app-docs";
+var d=document,q=new URLSearchParams(location.search),$=function(id){return d.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var opp=(q.get("opp_id")||"").trim(),link="";
+if(!/^[A-Za-z0-9]{1,40}$/.test(opp)){opp="";}
+try{if(!opp)opp=sessionStorage.getItem("acd_opp")||"";link=sessionStorage.getItem("acd_link")||"";}catch(e){}
+var name=(q.get("first_name")||"").trim();
+if(name&&!/[{}]/.test(name))$("acd-h").innerHTML="Thank you, "+esc(name)+". We've <em>got it</em>";
+if(link){$("acd-again").href=link;}
+var LBL={in:"Received",needed:"Still needed","if":"If it applies","not-needed":"Not needed",optional:"Optional"};
+var CLS={in:"in",needed:"needed","if":"if","not-needed":"nn",optional:"opt"};
+function render(s){
+  $("acd-count").textContent=s.received+" of "+s.total;
+  $("acd-bar").style.width=(s.total?Math.round(s.received/s.total*100):0)+"%";
+  var need=s.items.filter(function(i){return i.state==="needed"}).length;
+  $("acd-sub").textContent=need?need+" item"+(need===1?"":"s")+" still needed":"Nothing required is missing";
+  $("acd-list").innerHTML=s.items.map(function(i){
+    var lab=i.intake&&i.state!=="in"?i.label+" (separate form)":i.label;
+    return '<li><span>'+esc(lab)+'</span><span class="st '+CLS[i.state]+'">'+LBL[i.state]+'</span></li>';
+  }).join("");
+  $("acd-list").hidden=false;
+  if(need&&link)$("acd-more").hidden=false;
+}
+function done(msg){$("acd-wait").innerHTML="<span>"+msg+"</span>";}
+if(!opp){done("We'll email you a summary shortly.");return;}
+fetch(HUB+"/submitted",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({opp:opp})}).catch(function(){});
+// Poll until the stamp lands (received count goes up), then show the checklist.
+var first=null,tries=0;
+function poll(){
+  tries++;
+  fetch(HUB+"?opp="+encodeURIComponent(opp),{cache:"no-store"}).then(function(r){return r.json()}).then(function(s){
+    if(!s||s.ok===false){done("We'll email you a summary shortly.");return;}
+    if(first===null)first=s.received;
+    if(s.received>first||tries>=12){$("acd-wait").hidden=true;render(s);return;}
+    setTimeout(poll,5000);
+  }).catch(function(){if(tries<12)setTimeout(poll,5000);else done("We'll email you a summary shortly.");});
+}
+setTimeout(poll,4000);
+})();
+</script>
