@@ -62,6 +62,12 @@
       });
       // Unknown partner link: never fall back to another partner's form (leads would be credited to them)
       if (!slug) throw new Error('No partner in partners.json for "' + seg + '". Add it, then reload.');
+      // Partner Portal v2 partners add leads only in the portal (Samantha, Dec 8, 2026): an old bookmarked lead page
+      // goes straight to the portal's New lead screen (sign-in first if needed). No external form for them.
+      if (partners[slug] && partners[slug].portalV2) {
+        location.replace('https://partners.accreditedinterchange.com/#new');
+        return new Promise(function () {});
+      }
     }
     window.ACL = { slug: slug, partner: partners[slug], internal: internal, received: received, partners: partners };
     mount.innerHTML = res[1];

@@ -92,6 +92,7 @@
   "test-partner": {
     "form": "gVlBRkoEUGGvUnEYCSny",
     "formName": "(IP) Channel Lead - Test Partner - Party Testy",
-    "label": "Test Partner"
+    "label": "Test Partner",
+    "portalV2": true
   }
 }
