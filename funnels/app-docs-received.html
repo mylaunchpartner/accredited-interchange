@@ -130,7 +130,7 @@ function poll(){
   fetch(HUB+"?opp="+encodeURIComponent(opp),{cache:"no-store"}).then(function(r){return r.json()}).then(function(s){
     if(!s||s.ok===false){done("We'll email you a summary shortly.");return;}
     if(first===null)first=s.received;
-    if(s.received>first||tries>=12){$("acd-wait").hidden=true;render(s);return;}
+    if(s.received>first||tries>=24){$("acd-wait").hidden=true;render(s);return;}
     setTimeout(poll,5000);
   }).catch(function(){if(tries<12)setTimeout(poll,5000);else done("We'll email you a summary shortly.");});
 }
