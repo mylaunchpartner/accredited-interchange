@@ -132,7 +132,8 @@ function render(s){
 }
 function done(msg){$("acd-wait").innerHTML="<span>"+msg+"</span>";}
 if(!opp){done("We'll email you a summary shortly.");return;}
-fetch(HUB+"/submitted",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({opp:opp})}).catch(function(){});
+var email=(q.get("email")||"").trim().toLowerCase();if(/[{}]/.test(email))email="";
+fetch(HUB+"/submitted",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({opp:opp,email:email})}).catch(function(){});
 // Poll until the stamp lands (received count goes up), then show the checklist.
 var first=null,tries=0;
 function poll(){
