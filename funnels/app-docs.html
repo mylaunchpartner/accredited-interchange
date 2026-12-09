@@ -135,7 +135,7 @@ function embed(ans){
   $("acd-form").appendChild(f);
   var s=d.createElement("script");s.src="https://link.msgsndr.com/js/form_embed.js";d.body.appendChild(s);
 }
-function stop(){$("acd-stop").hidden=false;}
+function stop(){$("acd-stop").hidden=false;$("acd-biz").hidden=true;}
 if(!opp){stop();return;}
 var done=false,timer=setTimeout(function(){if(!done){done=true;embed(null);}},6000); // hub slow: still let them upload
 fetch(HUB+"?opp="+encodeURIComponent(opp),{cache:"no-store"}).then(function(r){return r.json()}).then(function(s){
