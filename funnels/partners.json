@@ -88,5 +88,10 @@
     "form": "O3xloL2XrVpqH2GbpCCM",
     "formName": "(IP) Channel Lead - BioVenture - Adam Warda",
     "label": "BioVenture"
+  },
+  "test-partner": {
+    "form": "gVlBRkoEUGGvUnEYCSny",
+    "formName": "(IP) Channel Lead - Test Partner - Party Testy",
+    "label": "Test Partner"
   }
 }
