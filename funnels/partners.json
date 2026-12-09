@@ -79,7 +79,8 @@
   "internal": {
     "form": "yC58M2YYGUbAfVvA4JMa",
     "formName": "(IP) Internal Lead - Accredited Team",
-    "label": "Accredited Team"
+    "label": "Accredited Team",
+    "portalV2": true
   },
   "binary-gateways": {
     "form": "0oZTRMqSztimvcf6wqp1",

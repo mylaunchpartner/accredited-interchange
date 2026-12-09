@@ -68,6 +68,12 @@
     get(received ? 'lead-received.html' : 'lead-form.html').then(function (r) { return r.text(); })
   ]).then(function (res) {
     var partners = res[0], slug = 'internal';
+    // Our team submits its own leads in the portal too (Samantha, Dec 9, 2026, 3:00 PM MST): the old internal lead page
+    // opens the portal's Internal Team New lead screen (sign-in first if needed).
+    if (internal && partners.internal && partners.internal.portalV2) {
+      location.replace('https://partners.accreditedinterchange.com/?as=internal#new');
+      return new Promise(function () {});
+    }
     if (!internal) {
       // /partner-lead-<slug>, /partner-lead-<slug>-received, /partner-lead-<slug>-received-page, ...
       var seg = (path.match(/partner-lead-([a-z0-9-]+)/) || [])[1] || '';
