@@ -31,6 +31,27 @@ Page titles and meta descriptions are set in GHL (builder → SEO & AI search op
 
 Preview a GHL page before the domain points to it: `https://sites.leadconnectorhq.com/preview/<GHL page ID>?notrack=true`
 
+## Booking funnel (book a call)
+
+A two-step GHL funnel for booking a call with the team. Each step holds one Custom Code element with the standard embed, set to its page:
+
+```html
+<!-- Step 1: book a call -->
+<div id="ai-root" data-page="book"></div>
+<script src="https://mylaunchpartner.github.io/accredited-interchange/loader.js"></script>
+
+<!-- Step 2: call confirmed -->
+<div id="ai-root" data-page="book-confirmed"></div>
+<script src="https://mylaunchpartner.github.io/accredited-interchange/loader.js"></script>
+```
+
+- `pages/book.html`: step 1. Hero, "What to expect" steps, and the GHL calendar "Accredited Interchange Fit Call" (`0NjpVBFobathv2dyZnxF`, public link https://api.leadconnectorhq.com/widget/bookings/accredited-interchange). To use another calendar, replace the ID in the iframe `src` and `id`.
+- `pages/book-confirmed.html`: step 2. Confirmation, next steps, and a reschedule box.
+- Both use the flyer branding from the Accredited Interchange design system (ink `#141433`, indigo `#4F46E5`, green `#16B866`, mint `#3DDC84`) with their own funnel header and footer, not the site nav, so visitors stay on the booking.
+- The calendar's after-booking setting must be "Redirect to URL" pointing at the step 2 URL. This calendar is also on `/message-received`, so that redirect applies there too.
+- Don't use the class `eyebrow` on these pages: `partials/shell.css` hides it site-wide. They use `sec-label`.
+- Preview: `https://mylaunchpartner.github.io/accredited-interchange/?page=book` and `?page=book-confirmed`.
+
 ## Lead funnels (channel partners + internal team)
 
 The partner lead funnels (`/partner-lead-<slug>` and `/partner-lead-<slug>-received`) and the internal team funnel (`/internal-lead`, `/internal-lead-received`) live in `funnels/`. Every one of those GHL funnel pages holds the same embed:

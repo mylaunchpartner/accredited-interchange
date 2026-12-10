@@ -34,7 +34,7 @@
 
   // Pages with a GHL form or calendar: open connections to GHL's hosts now, while the
   // page files are still loading, so the embedded widget starts faster when it's added.
-  if (page === 'contact' || page === 'message-received') {
+  if (page === 'contact' || page === 'message-received' || page === 'book') {
     ['https://api.leadconnectorhq.com', 'https://stcdn.leadconnectorhq.com', 'https://backend.leadconnectorhq.com',
      'https://link.msgsndr.com', 'https://challenges.cloudflare.com'].forEach(function (h) {
       var l = document.createElement('link'); l.rel = 'preconnect'; l.href = h; l.crossOrigin = '';
