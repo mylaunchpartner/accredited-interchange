@@ -48,7 +48,7 @@ A two-step GHL funnel for booking a call with the team. Each step holds one Cust
 - `pages/book.html`: step 1. Hero, "What to expect" steps, and the GHL calendar "Accredited Interchange Fit Call" (`0NjpVBFobathv2dyZnxF`, public link https://api.leadconnectorhq.com/widget/bookings/accredited-interchange). To use another calendar, replace the ID in the iframe `src` and `id`.
 - `pages/book-confirmed.html`: step 2. Confirmation, next steps, and a reschedule box.
 - Both use the flyer branding from the Accredited Interchange design system (ink `#141433`, indigo `#4F46E5`, green `#16B866`, mint `#3DDC84`) with their own funnel header and footer, not the site nav, so visitors stay on the booking.
-- The calendar's after-booking setting must be "Redirect to URL" pointing at the step 2 URL. This calendar is also on `/message-received`, so that redirect applies there too.
+- No redirect after booking (decided Dec 10, 2026): visitors see the calendar's own confirmation inside step 1. Step 2 (`book-confirmed`) is built and live but isn't linked from the calendar. Don't change the calendar's redirect for it, since other pages share this calendar.
 - Don't use the class `eyebrow` on these pages: `partials/shell.css` hides it site-wide. They use `sec-label`.
 - Preview: `https://mylaunchpartner.github.io/accredited-interchange/?page=book` and `?page=book-confirmed`.
 
