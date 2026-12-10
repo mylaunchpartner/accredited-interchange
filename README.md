@@ -45,6 +45,7 @@ A one-step GHL funnel for booking a call with the team. The step holds one Custo
 - No redirect after booking (decided Dec 10, 2026): visitors see the calendar's own confirmation on the page. The step 2 confirmation page was removed. Other pages share this calendar, so don't change its redirect for this funnel.
 - Don't use the class `eyebrow` on this page: `partials/shell.css` hides it site-wide. They use `sec-label`.
 - Preview: `https://mylaunchpartner.github.io/accredited-interchange/?page=book`.
+- Share image: `assets/accredited-og-book.jpg` (1200×630, "Talk to Accredited."), set on the funnel step in GHL → SEO meta data.
 
 ## Lead funnels (channel partners + internal team)
 
