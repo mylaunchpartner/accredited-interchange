@@ -33,24 +33,18 @@ Preview a GHL page before the domain points to it: `https://sites.leadconnectorh
 
 ## Booking funnel (book a call)
 
-A two-step GHL funnel for booking a call with the team. Each step holds one Custom Code element with the standard embed, set to its page:
+A one-step GHL funnel for booking a call with the team. The step holds one Custom Code element with the standard embed:
 
 ```html
-<!-- Step 1: book a call -->
 <div id="ai-root" data-page="book"></div>
-<script src="https://mylaunchpartner.github.io/accredited-interchange/loader.js"></script>
-
-<!-- Step 2: call confirmed -->
-<div id="ai-root" data-page="book-confirmed"></div>
 <script src="https://mylaunchpartner.github.io/accredited-interchange/loader.js"></script>
 ```
 
-- `pages/book.html`: step 1. Hero, "What to expect" steps, and the GHL calendar "Accredited Interchange Fit Call" (`0NjpVBFobathv2dyZnxF`, public link https://api.leadconnectorhq.com/widget/bookings/accredited-interchange). To use another calendar, replace the ID in the iframe `src` and `id`.
-- `pages/book-confirmed.html`: step 2. Confirmation, next steps, and a reschedule box.
-- Both use the flyer branding from the Accredited Interchange design system (ink `#141433`, indigo `#4F46E5`, green `#16B866`, mint `#3DDC84`) with their own funnel header and footer, not the site nav, so visitors stay on the booking.
-- No redirect after booking (decided Dec 10, 2026): visitors see the calendar's own confirmation inside step 1. Step 2 (`book-confirmed`) is built and live but isn't linked from the calendar. Don't change the calendar's redirect for it, since other pages share this calendar.
-- Don't use the class `eyebrow` on these pages: `partials/shell.css` hides it site-wide. They use `sec-label`.
-- Preview: `https://mylaunchpartner.github.io/accredited-interchange/?page=book` and `?page=book-confirmed`.
+- `pages/book.html`: the booking page. Hero, "What to expect" steps, and the GHL calendar "Accredited Interchange Fit Call" (`0NjpVBFobathv2dyZnxF`, public link https://api.leadconnectorhq.com/widget/bookings/accredited-interchange). To use another calendar, replace the ID in the iframe `src` and `id`.
+- It uses the flyer branding from the Accredited Interchange design system (ink `#141433`, indigo `#4F46E5`, green `#16B866`, mint `#3DDC84`) with its own funnel header and footer, not the site nav, so visitors stay on the booking.
+- No redirect after booking (decided Dec 10, 2026): visitors see the calendar's own confirmation on the page. The step 2 confirmation page was removed. Other pages share this calendar, so don't change its redirect for this funnel.
+- Don't use the class `eyebrow` on this page: `partials/shell.css` hides it site-wide. They use `sec-label`.
+- Preview: `https://mylaunchpartner.github.io/accredited-interchange/?page=book`.
 
 ## Lead funnels (channel partners + internal team)
 
