@@ -98,30 +98,50 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .contact-nap .ai-nap a{color:var(--indigo-mid,#3730D9)}
 .contact-own{margin-top:12px;font-size:14.5px;color:var(--body-c,#4A4F63)}
 .contact-own a{color:var(--indigo-mid,#3730D9);text-decoration:underline;text-underline-offset:3px}
+/* Hero: portal login + contact details sit on the right of the banner (Dec 10, 2026) */
+.contact-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.contact-hero-side{display:flex;flex-direction:column;gap:14px}
+.contact-hero .portal-notice{margin:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.78)}
+.contact-hero .portal-notice svg{color:#3DDC84}
+.contact-hero .portal-notice a{color:#3DDC84}
+.contact-hero .contact-nap{margin:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.contact-hero .contact-nap .ai-nap{color:rgba(255,255,255,.78);font-size:15px;line-height:1.75}
+.contact-hero .contact-nap .ai-nap strong{color:#FFFFFF}
+.contact-hero .contact-nap .ai-nap a{color:#3DDC84}
+.contact-hero .contact-own{color:rgba(255,255,255,.7);font-size:14px}
+.contact-hero .contact-own a{color:#3DDC84}
+.contact-body{padding-top:44px}
+@media(max-width:900px){.contact-hero-grid{grid-template-columns:1fr;gap:28px}}
+@media(max-width:600px){.contact-hero .portal-notice{display:block;line-height:1.6}.contact-hero .portal-notice svg{display:inline-block;vertical-align:-3px;margin-right:8px}}
+
 </style>
 
 <!--ai:header-->
 
 <!-- HERO -->
 <section class="contact-hero">
-  <div class="container contact-hero-inner">
-    <div class="contact-tag">Get in Touch</div>
-    <h1>Let's Talk About<br>Your Business</h1>
-    <p>Whether you need payment processing, payroll support, or business insurance — our team is here to help. Fill out the form and someone will follow up shortly.</p>
+  <div class="container contact-hero-inner contact-hero-grid">
+    <div class="contact-hero-text">
+      <div class="contact-tag">Get in Touch</div>
+      <h1>Let's Talk About<br>Your Business</h1>
+      <p>Whether you need payment processing, payroll support, or business insurance — our team is here to help. Fill out the form and someone will follow up shortly.</p>
+    </div>
+    <div class="contact-hero-side">
+      <div class="portal-notice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Already a customer? <a href="https://accreditedinterchangeportal.com/login" target="_blank" rel="noopener">Go to your merchant portal login</a>
+      </div>
+      <div class="contact-nap">
+        <!--ai:nap-->
+        <p class="contact-own">Questions about ownership? See our <a href="/ownership">Ownership page</a>.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- CONTACT BODY -->
 <section class="contact-body">
   <div class="contact-wrap">
-    <div class="portal-notice">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      Already a customer? <a href="https://accreditedinterchangeportal.com/login" target="_blank" rel="noopener">Go to your merchant portal login</a>
-    </div>
-    <div class="contact-nap">
-      <!--ai:nap-->
-      <p class="contact-own">Questions about ownership? See our <a href="/ownership">Ownership page</a>.</p>
-    </div>
     <p class="form-label">Send Us a Message</p>
   </div>
 </section>

@@ -18,7 +18,7 @@ Each page's custom-code embed contains only:
 | Live URL | `data-page` | File | GHL page ID |
 |---|---|---|---|
 | `/` | `home` | `pages/home.html` | zppNaKK0HX30CsqpM4su |
-| `/contact-us` | `contact` | `pages/contact.html` (includes GHL form GTv5oyghEW1j6kvJYelQ) | bF9LBsEUViON4CdCaMFY |
+| `/contact-us` | `contact` | `pages/contact.html` (includes GHL form GTv5oyghEW1j6kvJYelQ; its two-column layout is the form's Custom CSS, kept in `ghl/contact-form.css`) | bF9LBsEUViON4CdCaMFY |
 | `/message-received` | `message-received` | `pages/message-received.html` (includes GHL calendar 0NjpVBFobathv2dyZnxF) | B2GyAsZhIE8XAFqgivvW |
 | `/specialty-peptide-payment-processing` | `peptides` | `pages/peptides.html` | zy9z9vOPkUSzCpMmAotz |
 | `/privacy-policy` | `privacy` | `pages/privacy.html` | GsChR8xUe3enzd04vWPI |

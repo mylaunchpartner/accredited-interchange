@@ -1,0 +1,49 @@
+/* Accredited Interchange — "Contact Us Form - General" (GHL form GTv5oyghEW1j6kvJYelQ)
+   Source of truth for the form's Custom CSS. Edit here first, then paste into the
+   GHL form builder > Styles > Custom CSS for this form, and Save.
+   Layout (screens wider than 600px):
+     First | Last
+     Phone | Email
+     Company | Where did you hear about us
+     Message (full width), consent, Submit
+   Fields are matched by their field ID, not position, so reordering in GHL won't break it.
+   On phones every field stays full width in GHL's own order. */
+
+@media (min-width: 601px) {
+  .fields-container.row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: flex-end !important; /* paired boxes line up even when one label wraps */
+  }
+  .fields-container > .form-field-wrapper { order: 20; }
+
+  /* half-width fields */
+  .fields-container > .form-field-wrapper:has(#form-first_name),
+  .fields-container > .form-field-wrapper:has(#form-last_name),
+  .fields-container > .form-field-wrapper:has(#form-phone),
+  .fields-container > .form-field-wrapper:has(input[name="email"]),
+  .fields-container > .form-field-wrapper:has(#form-YpxXVIj1sDhif6dF5MSr),
+  .fields-container > .form-field-wrapper:has(#form-wUA3JpsxcUfyhXMcCmee) {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+  }
+
+  /* gutter between the two columns */
+  .fields-container > .form-field-wrapper:has(#form-first_name),
+  .fields-container > .form-field-wrapper:has(#form-phone),
+  .fields-container > .form-field-wrapper:has(#form-YpxXVIj1sDhif6dF5MSr) { padding-right: 8px !important; }
+  .fields-container > .form-field-wrapper:has(#form-last_name),
+  .fields-container > .form-field-wrapper:has(input[name="email"]),
+  .fields-container > .form-field-wrapper:has(#form-wUA3JpsxcUfyhXMcCmee) { padding-left: 8px !important; }
+
+  /* order */
+  .fields-container > .form-field-wrapper:has(#form-first_name)              { order: 1; }
+  .fields-container > .form-field-wrapper:has(#form-last_name)               { order: 2; }
+  .fields-container > .form-field-wrapper:has(#form-phone)                   { order: 3; }
+  .fields-container > .form-field-wrapper:has(input[name="email"])           { order: 4; }
+  .fields-container > .form-field-wrapper:has(#form-YpxXVIj1sDhif6dF5MSr)    { order: 5; } /* Company Name */
+  .fields-container > .form-field-wrapper:has(#form-wUA3JpsxcUfyhXMcCmee)    { order: 6; } /* Where did you hear about us */
+  .fields-container > .form-field-wrapper:has([name="CIVRGnHxVPFd9Tz7oVDW"]) { order: 7; flex: 0 0 100% !important; max-width: 100% !important; } /* Message */
+  .fields-container > .form-field-wrapper:has([name="terms_and_conditions"]) { order: 8; flex: 0 0 100% !important; max-width: 100% !important; }
+}
