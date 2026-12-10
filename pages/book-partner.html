@@ -1,0 +1,223 @@
+<!-- Partner booking page: book a call about becoming an Accredited partner
+     Loaded by core.js into <div id="ai-root" data-page="book-partner">.
+     core.js flattens GHL's wrappers, so this page runs full width.
+     Calendar: GHL partner calendar (laRP14al5UymnlQpnwzg). To change it, replace the ID in the iframe src and id. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ---------- brand tokens (Accredited Interchange design system) ---------- */
+  #aib-partner {
+    --ink:#141433; --indigo:#4F46E5; --indigo-hover:#3730A3;
+    --indigo-deep:#3B32D9; --indigo-bright:#5B54F5;
+    --green:#16B866; --mint:#3DDC84; --green-ink:#0E2A1C;
+    --hero-violet:#231C5C; --hero-teal:#12304A; --navy-accent:#1E2A5A;
+    --soft:#F7F7FC; --border:#E3E4F0; --border-strong:#DADCEB; --hair:#ECEDF5;
+    --body:#4A4B63; --strong:#2A2B45; --muted:#6B6C85;
+    --on-dark:#D6D8F0; --on-dark-muted:#C9CBE3; --on-indigo:#DCDDFB;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    color: var(--strong);
+    background: #FFFFFF;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  #aib-partner *, #aib-partner *::before, #aib-partner *::after { box-sizing: border-box; }
+  #aib-partner a { color: var(--indigo); }
+  #aib-partner a:hover { color: var(--indigo-hover); }
+  #aib-partner .d { font-family: 'Space Grotesk', sans-serif; }
+  #aib-partner .wrap { max-width: 1160px; margin: 0 auto; padding: 0 44px; }
+
+  /* header */
+  #aib-partner .top { background:#fff; border-bottom:1px solid var(--hair); }
+  #aib-partner .top .wrap { display:flex; justify-content:space-between; align-items:center; padding-top:16px; padding-bottom:16px; gap:16px; }
+  #aib-partner .brand { display:flex; align-items:center; gap:12px; text-decoration:none; }
+  #aib-partner .brand img { width:52px; height:auto; display:block; }
+  #aib-partner .brand span { font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:20px; color:var(--ink); }
+  #aib-partner .tag { font-size:11px; font-weight:700; letter-spacing:2px; color:var(--indigo); padding-bottom:6px; border-bottom:3px solid var(--green); white-space:nowrap; }
+
+  /* hero */
+  #aib-partner .hero { background: linear-gradient(120deg, var(--hero-violet) 0%, var(--ink) 55%, var(--hero-teal) 100%); padding: 22px 0 22px; }
+  #aib-partner .eyebrow-dark { font-size:12px; font-weight:700; letter-spacing:2.5px; color:var(--mint); margin:0 0 6px; }
+  #aib-partner .hero h1 { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:46px; line-height:1.05; color:#fff; margin:0; max-width:760px; }
+  #aib-partner .hero h1 span { color:var(--mint); }
+  #aib-partner .hero p { font-size:17px; line-height:1.5; color:var(--on-dark); margin:12px 0 0; max-width:620px; }
+  #aib-partner .stripe { display:flex; height:6px; }
+  #aib-partner .stripe i { display:block; }
+
+  /* main */
+  #aib-partner .main { padding: 40px 0 56px; }
+  #aib-partner .grid { display:grid; grid-template-columns: minmax(0,0.85fr) minmax(0,1.35fr); gap:40px; align-items:start; }
+  #aib-partner h2.sec-label { font-size:13px; font-weight:700; letter-spacing:2px; color:var(--ink); margin:0 0 8px; }
+  #aib-partner .rule { width:40px; height:3px; background:var(--green); margin-bottom:18px; }
+
+  #aib-partner .steps { list-style:none; margin:0 0 34px; padding:0; }
+  #aib-partner .steps li { display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--hair); }
+  #aib-partner .steps li:first-child { padding-top:0; }
+  #aib-partner .chip { width:28px; height:28px; flex-shrink:0; border-radius:6px; background:var(--indigo); color:#fff; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center; margin-top:2px; }
+  #aib-partner .steps b { display:block; font-family:'Space Grotesk',sans-serif; font-size:17px; color:var(--ink); }
+  #aib-partner .steps p { margin:3px 0 0; font-size:15px; color:var(--body); }
+
+  #aib-partner .handy { background:var(--soft); border:1px solid var(--border); border-top:4px solid var(--green); border-radius:10px; padding:18px 20px; }
+  #aib-partner .handy b { font-family:'Space Grotesk',sans-serif; font-size:17px; color:var(--indigo); display:block; margin-bottom:6px; }
+  #aib-partner .handy p { margin:0; font-size:15px; color:var(--body); }
+
+  /* calendar card */
+  #aib-partner .cal { background:#fff; border:1px solid var(--border-strong); border-radius:12px; overflow:hidden; box-shadow: 0 18px 48px rgba(20,20,51,.08); }
+  #aib-partner .cal-band { background:var(--indigo); color:#fff; text-align:center; font-size:12px; font-weight:700; letter-spacing:1.5px; padding:13px; }
+  #aib-partner .cal-body { padding:8px 8px 4px; min-height:640px; }
+  #aib-partner .cal-body iframe { width:100%; border:none; overflow:hidden; display:block; min-height:620px; }
+
+  /* proof cards */
+  #aib-partner .proof { padding: 0 0 64px; }
+  #aib-partner .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  #aib-partner .card { background:var(--soft); border:1px solid var(--border); border-top:4px solid var(--green); border-radius:10px; padding:20px 20px 18px; }
+  #aib-partner .card:nth-child(2) { border-top-color:var(--indigo); }
+  #aib-partner .card:nth-child(3) { border-top-color:var(--navy-accent); }
+  #aib-partner .card b { font-family:'Space Grotesk',sans-serif; font-size:18px; color:var(--indigo); display:block; }
+  #aib-partner .card p { margin:6px 0 0; font-size:15px; color:var(--body); }
+
+  /* support banner */
+  #aib-partner .banner { background:linear-gradient(100deg,var(--indigo-deep) 0%,var(--indigo-bright) 100%); border-radius:12px; padding:22px 28px; display:flex; align-items:center; gap:22px; margin-bottom:64px; }
+  #aib-partner .banner .stat { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:40px; color:var(--mint); white-space:nowrap; }
+  #aib-partner .banner .div { width:1px; align-self:stretch; background:rgba(255,255,255,.35); }
+  #aib-partner .banner b { font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:19px; color:#fff; display:block; }
+  #aib-partner .banner p { margin:3px 0 0; font-size:15px; color:var(--on-indigo); }
+  #aib-partner .banner a { color:#fff; font-weight:700; }
+
+  /* footer */
+  #aib-partner .foot { background:var(--ink); color:var(--on-dark-muted); padding:34px 0 28px; }
+  #aib-partner .foot .wrap { display:flex; justify-content:space-between; gap:28px; flex-wrap:wrap; align-items:flex-start; }
+  #aib-partner .foot .lead { font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:18px; color:#fff; margin:0 0 6px; }
+  #aib-partner .foot address { font-style:normal; font-size:14px; line-height:1.7; }
+  #aib-partner .foot address a { color:var(--on-dark); text-decoration:none; }
+  #aib-partner .foot .url { font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:18px; color:var(--mint); text-decoration:none; }
+  #aib-partner .legal { max-width:1160px; margin:22px auto 0; padding:16px 44px 0; border-top:1px solid rgba(255,255,255,.12); font-size:12.5px; color:var(--on-dark-muted); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  #aib-partner .legal a { color:var(--on-dark); text-decoration:underline; }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    #aib-partner .grid { grid-template-columns: 1fr; }
+    #aib-partner .cal-col { order:-1; }
+    #aib-partner .hero h1 { font-size:40px; }
+    #aib-partner .cards { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    #aib-partner .wrap, #aib-partner .legal { padding-left:20px; padding-right:20px; }
+    #aib-partner .tag { display:none; }
+    #aib-partner .hero { padding:18px 0 18px; }
+    #aib-partner .hero h1 { font-size:34px; }
+    #aib-partner .hero p { font-size:16px; }
+    #aib-partner .main { padding:36px 0 44px; }
+    #aib-partner .cal-body { padding:4px 0 0; }
+    #aib-partner .banner { flex-direction:column; align-items:flex-start; gap:10px; padding:20px; }
+    #aib-partner .banner .div { display:none; }
+  }
+</style>
+
+<div id="aib-partner">
+
+  <!-- HEADER -->
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="https://accreditedinterchange.com">
+        <img src="https://mylaunchpartner.github.io/accredited-interchange/assets/ai-logo-mark.png" alt="Accredited Interchange logo">
+        <span>Accredited Interchange</span>
+      </a>
+      <div class="tag">PARTNER CALL · CHANNEL PARTNERS</div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow-dark">PARTNER WITH ACCREDITED</p>
+      <h1>Become A Partner<br><span>With Accredited</span></h1>
+      <p>Pick a time to talk with our team about referring merchants to Accredited Interchange and how our partner program works.</p>
+    </div>
+  </section>
+  <div class="stripe"><i style="flex:1;background:#16B866"></i><i style="flex:1.6;background:#4F46E5"></i></div>
+
+  <!-- MAIN: steps + calendar -->
+  <section class="main">
+    <div class="wrap grid">
+      <div class="info-col">
+        <h2 class="sec-label">WHAT TO EXPECT</h2>
+        <div class="rule"></div>
+        <ol class="steps">
+          <li><span class="chip">1</span><div><b>Pick a time</b><p>Choose a day and time on the calendar that works for you.</p></div></li>
+          <li><span class="chip">2</span><div><b>Get your confirmation</b><p>You'll receive the call details right away so it's on your calendar.</p></div></li>
+          <li><span class="chip">3</span><div><b>Talk with our team</b><p>We'll learn about the merchants you work with and walk you through how partnering works, from sending deals to getting paid.</p></div></li>
+        </ol>
+        <div class="handy">
+          <b>Helpful to have on hand</b>
+          <p>A rough idea of the kinds of merchants you work with, and how many you could refer each month, helps us make the call useful.</p>
+        </div>
+      </div>
+
+      <div class="cal-col">
+        <div class="cal">
+          <div class="cal-band">SELECT A DATE AND TIME</div>
+          <div class="cal-body">
+            <!-- GHL booking calendar: replace laRP14al5UymnlQpnwzg in BOTH the src and the id to use another calendar -->
+            <iframe src="https://api.leadconnectorhq.com/widget/booking/laRP14al5UymnlQpnwzg" allow="payment" scrolling="no" id="laRP14al5UymnlQpnwzg_1796930415585" title="Book a partner call with Accredited Interchange"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF + SUPPORT -->
+  <section class="proof">
+    <div class="wrap">
+      <h2 class="sec-label">WHY ACCREDITED INTERCHANGE</h2>
+      <div class="rule"></div>
+      <div class="cards">
+        <div class="card"><b>See Every Deal</b><p>Your partner portal shows each merchant you send and where it stands, from intake to live.</p></div>
+        <div class="card"><b>Your Own Lead Form</b><p>Send merchants through a lead form set up for you, so every deal is tracked back to you.</p></div>
+        <div class="card"><b>A Real Team</b><p>Our team works each file with you, from documents through underwriting to going live.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="banner">
+        <div class="stat">24/7</div>
+        <div class="div"></div>
+        <div>
+          <b>U.S.-based support staff, 24/7, nationwide</b>
+          <p>Can't find a time that works? Email <a href="mailto:support@accreditedpci.com">support@accreditedpci.com</a> or call <a href="tel:+16199956484">(619) 995-6484</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <p class="lead">Accredited Interchange LLC</p>
+        <address>
+          2375 E Camelback Rd #600<br>
+          Phoenix, AZ 85016<br>
+          <a href="tel:+16199956484">(619) 995-6484</a> · <a href="mailto:support@accreditedpci.com">support@accreditedpci.com</a>
+        </address>
+      </div>
+      <a class="url" href="https://accreditedinterchange.com">accreditedinterchange.com</a>
+    </div>
+    <div class="legal">
+      <span>© <span id="aip-year">2026</span> Accredited Interchange LLC. All rights reserved.</span>
+      <span><a href="https://accreditedinterchange.com/privacy-policy">Privacy Policy</a> · <a href="https://accreditedinterchange.com/terms-of-service">Terms of Service</a></span>
+    </div>
+  </footer>
+</div>
+
+<script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+<script>
+  (function () {
+    var root = document.getElementById('aib-partner');
+    if (!root) return;
+    document.getElementById('aip-year').textContent = new Date().getFullYear();
+  })();
+</script>

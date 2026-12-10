@@ -47,6 +47,19 @@ A one-step GHL funnel for booking a call with the team. The step holds one Custo
 - Preview: `https://mylaunchpartner.github.io/accredited-interchange/?page=book`.
 - Share image: `assets/accredited-og-book.jpg` (1200×630, "Talk to Accredited."), set on the funnel step in GHL → SEO meta data.
 
+## Partner booking page (book a partner call)
+
+For people who want to talk about becoming an Accredited partner. One GHL page or funnel step with one Custom Code element:
+
+```html
+<div id="ai-root" data-page="book-partner"></div>
+<script src="https://mylaunchpartner.github.io/accredited-interchange/loader.js"></script>
+```
+
+- `pages/book-partner.html`: same layout and branding as `pages/book.html`, with partner copy (portal deal visibility, own lead form, team support) and the GHL calendar "Accredited Interchange Partner Call" (`laRP14al5UymnlQpnwzg`). To use another calendar, replace the ID in the iframe `src` and `id`.
+- No redirect after booking: visitors see the calendar's own confirmation.
+- Preview: `https://mylaunchpartner.github.io/accredited-interchange/?page=book-partner`.
+
 ## Lead funnels (channel partners + internal team)
 
 The partner lead funnels (`/partner-lead-<slug>` and `/partner-lead-<slug>-received`) and the internal team funnel (`/internal-lead`, `/internal-lead-received`) live in `funnels/`. Every one of those GHL funnel pages holds the same embed:
