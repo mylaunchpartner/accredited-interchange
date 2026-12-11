@@ -173,6 +173,7 @@
       var f = document.getElementById(parts[0]);
       var h = parseInt(parts[1], 10);
       if (!f || !f.closest('.form-card') || !(h > 200)) return;
+      if (parts[3] === 'init') { hrUnpark(f); return; } // the first message carries a placeholder height (700)
       (hrHeights[f.id] = hrHeights[f.id] || []).push([Date.now(), h]);
       hrUnpark(f);
       hrApply(f);
