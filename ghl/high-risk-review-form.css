@@ -103,3 +103,18 @@ html, body { background: transparent !important; }
 
 /* Errors */
 #_builder-form .error, #_builder-form .text-danger, #_builder-form .field-error { font-size: 12px !important; color: #DC2626 !important; margin-top: 4px !important; }
+
+/* Inside the Account Review calendar widget (form shown before the time picker, Dec 11, 2026):
+   hide GHL's widget frame so the card looks like the Option A form, and match its button to ours. */
+.hl-app .appointment_widgets--revamp--inner.direct-widget { border: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: 0 !important; }
+.hl-app .appointment_widgets--revamp--inner .appointment_widgets--revamp--container.form-step > .appointment_widgets--revamp--info-container.show { display: none !important; }
+.hl-app .appointment_widgets--revamp--inner .appointment_widgets--revamp--steps.custom-form .custom-form-title { display: none !important; }
+.hl-app .appointment_widgets--revamp--inner .appointment_widgets--revamp--steps.custom-form .hl_form-builder--main.hl_form-builder--main-full { padding: 0 !important; }
+.hl-app .appointment_widgets--revamp--inner .appointment_widgets--revamp--steps.custom-form #_builder-form .fields-container.row { padding: 0 !important; }
+.hl-app .appointment_widgets--revamp--inner .appointment_widgets--revamp--container.form-step .appointment_widgets--revamp--steps { padding-bottom: 60px !important; }
+.hl-app .appointment_widgets--revamp--inner .appointment_widgets--revamp--container.form-step .cal-row.widgets-action-buttons { padding: 0 !important; }
+.hl-app .appointment_widgets--revamp--inner .widgets-action-buttons .btn.btn-schedule {
+  background: #4F46E5 !important; border-color: #4F46E5 !important; border-radius: 10px !important; min-height: 48px !important;
+  font-family: Inter, Arial, Helvetica, sans-serif !important; font-size: 15px !important; font-weight: 700 !important; box-shadow: none !important; color: #FFFFFF !important;
+}
+.hl-app .appointment_widgets--revamp--inner .widgets-action-buttons .btn.btn-schedule:hover { background: #3730A3 !important; border-color: #3730A3 !important; }

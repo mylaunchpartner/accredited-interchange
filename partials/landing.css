@@ -44,7 +44,7 @@
 .hrl-top{background:linear-gradient(120deg,#231C5C 0%,#141433 55%,#12304A 100%);color:var(--on-dark)}
 .hrl .hero{padding:112px 0 48px}
 .hrl .hero-grid{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
-.hrl .hero-copy{flex:1 1 520px;min-width:0;padding-top:8px}
+.hrl .hero-copy{flex:1 1 460px;min-width:0;padding-top:8px}
 .hrl .crumb{font-size:13.5px;color:var(--on-dark-muted);margin-bottom:14px}
 .hrl .crumb a{color:var(--on-dark);text-decoration-color:rgba(255,255,255,.35)}
 .hrl .crumb a:hover{color:#fff}
@@ -59,8 +59,8 @@
 .hrl .stripe span:first-child{flex:1;background:var(--green)}
 .hrl .stripe span:last-child{flex:1.6;background:var(--indigo)}
 
-/* Form card (hero and closing band); swaps to the Fit Call calendar after submit */
-.hrl .form-card{flex:1 1 400px;max-width:460px;min-width:0;background:#fff;border-radius:14px;padding:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);color:var(--strong);scroll-margin-top:96px}
+/* Form card (hero and closing band): the Account Review calendar, form first (Dec 11, 2026: widened to 580px) */
+.hrl .form-card{flex:1 1 520px;max-width:580px;min-width:0;background:#fff;border-radius:14px;padding:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);color:var(--strong);scroll-margin-top:96px}
 .hrl .form-title{font:700 18px/1.25 var(--display);color:var(--ink);margin-bottom:12px}
 .hrl .form-sub{font-size:14px;color:var(--muted);margin:-6px 0 12px}
 .hrl .form-card iframe{display:block;width:100%;border:0;min-height:640px}
