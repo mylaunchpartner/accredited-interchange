@@ -63,7 +63,8 @@
 .hrl .form-card{flex:1 1 400px;max-width:460px;min-width:0;background:#fff;border-radius:14px;padding:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);color:var(--strong);scroll-margin-top:96px}
 .hrl .form-title{font:700 18px/1.25 var(--display);color:var(--ink);margin-bottom:12px}
 .hrl .form-sub{font-size:14px;color:var(--muted);margin:-6px 0 12px}
-.hrl .form-card iframe{display:block;width:100%;border:0;min-height:640px}
+.hrl .form-card iframe{display:block;width:100%;border:0;min-height:520px}
+.hrl .form-card iframe.form-plain{height:560px}
 .hrl .form-card iframe.cal{min-height:640px}
 .hrl .form-alt{font-size:12.5px;color:var(--muted);margin-top:10px}
 .hrl .form-card[data-booked] .form-alt{display:none}
