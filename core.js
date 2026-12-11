@@ -148,6 +148,30 @@
     }
   }
 
+  // High-risk landing pages: when the review form in a card ([data-hr-card]) is submitted, GHL's form posts
+  // "set-sticky-contacts" to this page. That card then turns into the Fit Call calendar, which fills in the
+  // person's details from the same sticky contact, so they pick a time without leaving the page.
+  var HR_CAL = '0NjpVBFobathv2dyZnxF'; // GHL calendar "Accredited Interchange Fit Call"
+  function hrBooking() {
+    window.addEventListener('message', function (e) {
+      var d = e.data;
+      if (!d || d[0] !== 'set-sticky-contacts') return;
+      var card = null;
+      mount.querySelectorAll('[data-hr-card] iframe').forEach(function (f) {
+        if (f.contentWindow === e.source) card = f.closest('[data-hr-card]');
+      });
+      if (!card || card.getAttribute('data-booked')) return;
+      card.setAttribute('data-booked', '1');
+      setTimeout(function () {
+        card.innerHTML = '<p class="form-title">Pick a time for your review call</p>' +
+          '<p class="form-sub">Thanks, we have your details. Choose a time that works for you.</p>' +
+          '<iframe class="cal" src="https://api.leadconnectorhq.com/widget/booking/' + HR_CAL + '" allow="payment" scrolling="no" ' +
+          'id="' + HR_CAL + '_hr' + Date.now() + '" title="Book your high-risk review call"></iframe>';
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 900);
+    });
+  }
+
   Promise.all([
     get('pages/' + page + '.html'),
     get('partials/header.html'),
@@ -181,6 +205,7 @@
       return runScripts(mount);
     })
     .then(function () {
+      if (isLanding) hrBooking();
       // Honour links like /#payroll arriving from another page
       if (location.hash) {
         var t = document.getElementById(location.hash.slice(1));

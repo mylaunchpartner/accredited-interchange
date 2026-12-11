@@ -1,0 +1,105 @@
+/* Accredited Interchange — "(Accred) High-Risk Merchant Review Form for Call Booking" (GHL form koHqiV48yaYr1OBuroHz)
+   Source of truth for the form's Custom CSS. Edit here first, then paste into the GHL form builder
+   (Styles > Custom CSS) and Save. Matches the Option A mockup: two-column rows, grey-bordered fields,
+   segmented Yes / No / Not sure, full-width indigo button, small consent text.
+   Layout (wider than 360px):  Name | Business name,  Email | Phone,  Industry,  MATCH-listed?,  consent,  button. */
+
+html, body { background: transparent !important; }
+#_builder-form, #_builder-form .form-builder--wrap, #_builder-form .form-side {
+  background: transparent !important; padding: 0 !important; margin: 0 !important; max-width: none !important;
+  box-shadow: none !important; border: 0 !important; width: 100% !important;
+}
+#_builder-form, #_builder-form * { font-family: Inter, Arial, Helvetica, sans-serif !important; box-sizing: border-box; }
+
+/* Grid: flex rows with gaps */
+#_builder-form .fields-container.row {
+  display: flex !important; flex-direction: row !important; flex-wrap: wrap !important;
+  margin: 0 -5px !important; align-items: flex-end !important;
+}
+#_builder-form .fields-container > .form-field-wrapper {
+  flex: 0 0 100% !important; max-width: 100% !important; padding: 0 5px !important; margin: 0 0 12px !important; order: 20;
+}
+#_builder-form .form-field-container, #_builder-form .form-builder--item, #_builder-form .field-container { padding: 0 !important; margin: 0 !important; }
+@media (min-width: 361px) {
+  #_builder-form .fields-container > .form-field-wrapper:has(#full_name),
+  #_builder-form .fields-container > .form-field-wrapper:has(input[data-q="company_name"]),
+  #_builder-form .fields-container > .form-field-wrapper:has(input[name="email"]),
+  #_builder-form .fields-container > .form-field-wrapper:has(input[name="phone"]) { flex: 0 0 50% !important; max-width: 50% !important; }
+}
+#_builder-form .fields-container > .form-field-wrapper:has(#full_name) { order: 1; }
+#_builder-form .fields-container > .form-field-wrapper:has(input[data-q="company_name"]) { order: 2; }
+#_builder-form .fields-container > .form-field-wrapper:has(input[name="email"]) { order: 3; }
+#_builder-form .fields-container > .form-field-wrapper:has(input[name="phone"]) { order: 4; }
+#_builder-form .fields-container > .form-field-wrapper:has(#BSe3S04ZD06jLZmC6Pfr) { order: 5; }
+#_builder-form .fields-container > .form-field-wrapper:has([id^="oPxfbolma1bec32CSiTN"]) { order: 6; }
+#_builder-form .fields-container > .form-field-wrapper:has(.form-builder--btn-submit) { order: 7; margin-bottom: 10px !important; }
+#_builder-form .fields-container > .form-field-wrapper:has(.terms-and-conditions) { order: 8; margin-bottom: 0 !important; }
+
+/* Labels */
+#_builder-form label.field-label, #_builder-form .form-builder--item > label {
+  display: block !important; font-size: 12px !important; font-weight: 600 !important; line-height: 1.3 !important;
+  color: #2A2B45 !important; margin: 0 0 5px !important; padding: 0 !important;
+}
+#_builder-form label.field-label span, #_builder-form .form-builder--item > label span { color: #6B6C85 !important; }
+
+/* Text inputs, phone, email, select */
+#_builder-form input.form-control, #_builder-form .multiselect__tags {
+  font-size: 16px !important; line-height: 1.3 !important; color: #141433 !important; background: #FFFFFF !important;
+  border: 1px solid #DADCEB !important; border-radius: 8px !important; padding: 10px 12px !important;
+  min-height: 44px !important; height: 44px !important; width: 100% !important; box-shadow: none !important;
+}
+#_builder-form input.form-control::placeholder, #_builder-form .multiselect__placeholder, #_builder-form .multiselect__input::placeholder {
+  color: #8C8DA3 !important; font-size: 16px !important; opacity: 1 !important;
+}
+#_builder-form input.form-control:focus, #_builder-form .multiselect--active .multiselect__tags {
+  border-color: #4F46E5 !important; outline: 0 !important; box-shadow: 0 0 0 3px rgba(79,70,229,.15) !important;
+}
+/* GHL sets the email input's left padding inline (for its envelope icon), so the icon stays, in muted grey */
+#_builder-form .email-input-wrapper { position: relative !important; width: 100% !important; }
+#_builder-form .email-input-wrapper > svg { color: #8C8DA3 !important; stroke: #8C8DA3 !important; }
+#_builder-form .multiselect { position: relative !important; min-height: 44px !important; }
+#_builder-form .multiselect__tags { padding: 0 36px 0 12px !important; display: flex !important; align-items: center !important; }
+#_builder-form .multiselect__placeholder, #_builder-form .multiselect__single, #_builder-form .multiselect__input {
+  margin: 0 !important; padding: 0 !important; font-size: 16px !important; background: transparent !important; border: 0 !important; min-height: 0 !important; height: auto !important;
+}
+#_builder-form .multiselect__single { color: #141433 !important; }
+#_builder-form .form-builder--item .multiselect .multiselect__select { transition: none !important; top: 0 !important; right: 4px !important; height: 44px !important; width: 32px !important; display: flex !important; align-items: center !important; justify-content: center !important; transform: none !important; padding: 0 !important; }
+#_builder-form .multiselect__select::before { position: static !important; top: auto !important; margin: 0 !important; border-color: #6B6C85 transparent transparent !important; }
+#_builder-form .multiselect__content-wrapper { border: 1px solid #DADCEB !important; border-radius: 0 0 8px 8px !important; }
+#_builder-form .multiselect__option--highlight { background: #EEF0FF !important; color: #141433 !important; }
+
+/* MATCH-listed? segmented control */
+#_builder-form [id$="-bubble-option-container"] {
+  display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  border: 1px solid #DADCEB !important; border-radius: 8px !important; overflow: hidden !important; background: #FFFFFF !important;
+}
+#_builder-form [id$="-bubble-option-container"] .option-radio { margin: 0 !important; padding: 0 !important; }
+#_builder-form [id$="-bubble-option-container"] .option-radio + .option-radio { border-left: 1px solid #DADCEB !important; }
+#_builder-form [id$="-bubble-option-container"] .standard-radio-container { position: relative !important; margin: 0 !important; padding: 0 !important; display: block !important; height: 100% !important; }
+#_builder-form [id$="-bubble-option-container"] input[type="radio"] { position: absolute !important; opacity: 0 !important; width: 1px !important; height: 1px !important; margin: 0 !important; }
+#_builder-form [id$="-bubble-option-container"] label {
+  display: block !important; margin: 0 !important; padding: 11px 6px !important; text-align: center !important; cursor: pointer !important;
+  font-size: 14px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #2A2B45 !important; background: transparent !important;
+}
+#_builder-form [id$="-bubble-option-container"] label::before, #_builder-form [id$="-bubble-option-container"] label::after { display: none !important; }
+#_builder-form [id$="-bubble-option-container"] input[type="radio"]:checked + label { background: #EEF0FF !important; color: #4F46E5 !important; }
+#_builder-form [id$="-bubble-option-container"] input[type="radio"]:focus-visible + label { box-shadow: inset 0 0 0 2px #4F46E5 !important; }
+
+/* Submit button */
+#_builder-form .form-builder--btn-submit button, #_builder-form button.button-element {
+  width: 100% !important; background: #4F46E5 !important; color: #FFFFFF !important; border: 0 !important; border-radius: 10px !important;
+  padding: 14px 16px !important; min-height: 48px !important; font-size: 15px !important; font-weight: 700 !important; box-shadow: none !important;
+}
+#_builder-form button.button-element:hover { background: #3730A3 !important; }
+#_builder-form button.button-element p { margin: 0 !important; font-size: 15px !important; font-weight: 700 !important; color: #FFFFFF !important; }
+
+/* SMS consent: small text under the button */
+#_builder-form .terms-and-conditions .checkbox-container { display: flex !important; gap: 8px !important; align-items: flex-start !important; }
+#_builder-form .terms-and-conditions input[type="checkbox"] { width: 15px !important; height: 15px !important; margin: 2px 0 0 !important; flex: none !important; accent-color: #4F46E5; }
+#_builder-form .terms-and-conditions label, #_builder-form .terms-and-conditions p {
+  font-size: 11.5px !important; line-height: 1.45 !important; color: #6B6C85 !important; font-weight: 400 !important; margin: 0 !important;
+}
+#_builder-form .terms-and-conditions a { color: #4F46E5 !important; text-decoration: underline !important; }
+
+/* Errors */
+#_builder-form .error, #_builder-form .text-danger, #_builder-form .field-error { font-size: 12px !important; color: #DC2626 !important; margin-top: 4px !important; }

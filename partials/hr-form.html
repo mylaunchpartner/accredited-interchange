@@ -1,7 +1,8 @@
-<!-- High-risk landing pages: the GHL form shown in the hero and again at the bottom of each page.
-     To switch every landing page to another form, change the form ID (3 places) and data-form-name here. -->
-<iframe src="https://api.leadconnectorhq.com/widget/form/GTv5oyghEW1j6kvJYelQ" style="width:100%;height:100%;border:none;border-radius:8px" id="inline-GTv5oyghEW1j6kvJYelQ" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Contact Us Form - General" data-height="834" data-layout-iframe-id="inline-GTv5oyghEW1j6kvJYelQ" data-form-id="GTv5oyghEW1j6kvJYelQ" data-cookie-consent="true" data-cookie-consent-provider="auto" title="Get a high-risk account review"></iframe>
+<!-- High-risk landing pages: the GHL form "(Accred) High-Risk Merchant Review Form for Call Booking" (koHqiV48yaYr1OBuroHz),
+     placed where a page has the ai:hr-form marker (hero card and closing card). Its look is the form's Custom CSS, kept in
+     ghl/high-risk-review-form.css. After someone submits, core.js swaps that card for the Fit Call calendar.
+     No loading="lazy" on either iframe: form_embed.js parks iframes off-screen until they load, so a lazy one never appears. -->
+<iframe src="https://api.leadconnectorhq.com/widget/form/koHqiV48yaYr1OBuroHz" style="width:100%;height:100%;border:none;border-radius:8px" id="inline-koHqiV48yaYr1OBuroHz" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="(Accred) High-Risk Merchant Review Form for Call Booking" data-height="520" data-layout-iframe-id="inline-koHqiV48yaYr1OBuroHz" data-form-id="koHqiV48yaYr1OBuroHz" title="Get a high-risk account review"></iframe>
 <!--ai:split-->
-<!-- Second copy (bottom of the page): a plain iframe; form_embed.js picks it up and sizes it like the first. No loading="lazy" on either:
-     form_embed.js parks iframes off-screen until they load, so a lazy iframe never loads. Fallback height: .form-plain in partials/landing.css. -->
-<iframe class="form-plain" src="https://api.leadconnectorhq.com/widget/form/GTv5oyghEW1j6kvJYelQ" title="Get a high-risk account review" style="width:100%;border:none;border-radius:8px"></iframe>
+<!-- Second copy (closing band): a plain iframe; form_embed.js picks it up and sizes it like the first. -->
+<iframe class="form-plain" src="https://api.leadconnectorhq.com/widget/form/koHqiV48yaYr1OBuroHz" title="Get a high-risk account review" style="width:100%;border:none;border-radius:8px"></iframe>
