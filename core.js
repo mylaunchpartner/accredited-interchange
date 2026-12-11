@@ -162,7 +162,9 @@
       // Heights measured while parked (wider than the card) can come in short on phones, so never go below
       // the form's real phone height (about 780px when the fields stack).
       var floor = window.innerWidth < 600 ? 800 : 0;
-      f.style.minHeight = Math.max(tallest + 4, floor) + 'px';
+      var px = Math.max(tallest + 4, floor) + 'px';
+      f.style.minHeight = px;
+      f.style.maxHeight = px; // form_embed.js sometimes sets a taller height; cap it to what the calendar reports
       clearTimeout(f._hrT);
       f._hrT = setTimeout(function () { hrApply(f); }, 2600);
     };
@@ -187,7 +189,7 @@
     setTimeout(function () {
       Array.prototype.forEach.call(document.querySelectorAll('.form-card iframe'), function (f) {
         hrUnpark(f);
-        if (window.innerWidth < 600 && parseInt(f.style.minHeight || '0', 10) < 800) f.style.minHeight = '800px';
+        if (window.innerWidth < 600 && parseInt(f.style.minHeight || '0', 10) < 800) { f.style.minHeight = '800px'; f.style.maxHeight = '800px'; }
       });
     }, 6000);
   }
