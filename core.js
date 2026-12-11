@@ -148,56 +148,35 @@
     }
   }
 
-  // High-risk landing pages: the booking calendar reports its height as "[iFrameSizer]<iframe id>:<height>:..."
-  // messages. GHL's form_embed.js sometimes misses or misreads them (seen on phones: a short box you scroll
-  // inside, or even 5px). So set min-height ourselves from the tallest height reported in the last 2.5 seconds;
-  // form_embed.js never touches min-height, so it can't shrink the box below that.
+  // High-risk landing pages: size the booking calendar ourselves. GHL's form_embed.js misfires here: it can leave
+  // the iframe parked off-screen (left:-9999px, hidden), set a wrong height (5px, or far too tall), and once the
+  // box is tall the calendar reports the box's height instead of its content, so it never shrinks back.
+  // So: start at the form's known height (800px on phones where the fields stack, 560px otherwise) and only grow
+  // when the calendar reports more than that (e.g. the time-picker step).
   if (isLanding) {
-    var hrHeights = {};
-    var hrApply = function (f) {
-      var now = Date.now(), list = (hrHeights[f.id] || []).filter(function (x) { return now - x[0] < 2500; });
-      hrHeights[f.id] = list;
-      // While heights are still coming in, use the tallest recent one; once it's quiet, settle on the last one
-      // (the calendar briefly reports a tall height while it loads).
-      var tallest = list.length ? Math.max.apply(null, list.map(function (x) { return x[1]; })) : f._hrLast;
-      if (!tallest) return;
-      // Heights measured while parked (wider than the card) can come in short on phones, so never go below
-      // the form's real phone height (about 780px when the fields stack).
-      var floor = window.innerWidth < 600 ? 800 : 0;
-      var px = Math.max(tallest + 4, floor) + 'px';
-      f.style.minHeight = px;
-      f.style.maxHeight = px; // form_embed.js sometimes sets a taller height; cap it to what the calendar reports
-      clearTimeout(f._hrT);
-      if (list.length) f._hrT = setTimeout(function () { hrApply(f); }, 2600);
+    var hrBase = function () { return window.innerWidth < 600 ? 800 : 560; };
+    var hrSet = function (f, px) { f._hrH = px; f.style.minHeight = px + 'px'; f.style.maxHeight = px + 'px'; };
+    var hrUnpark = function (f) {
+      if (f.style.left === '-9999px' || f.style.visibility === 'hidden') {
+        ['position', 'left', 'opacity', 'visibility', 'pointer-events'].forEach(function (k) { f.style.removeProperty(k); });
+      }
+      if (!f._hrH) hrSet(f, hrBase());
     };
     window.addEventListener('message', function (e) {
       if (typeof e.data !== 'string' || e.data.indexOf('[iFrameSizer]') !== 0) return;
       if (!/leadconnectorhq\.com|msgsndr\.com/.test(String(e.origin))) return;
       var parts = e.data.slice(13).split(':');
       var f = document.getElementById(parts[0]);
+      if (!f || !f.closest('.form-card')) return;
+      hrUnpark(f);
       var h = parseInt(parts[1], 10);
-      if (!f || !f.closest('.form-card') || !(h > 200)) return;
-      if (parts[3] === 'init') { hrUnpark(f); return; } // the first message carries a placeholder height (700)
-      hrUnpark(f);
-      // Only trust heights measured at the frame's real width (some come from while it was parked elsewhere).
+      if (parts[3] === 'init' || !(h > 200)) return; // init carries a placeholder height (700)
       var w = parseInt(parts[2], 10), fw = f.getBoundingClientRect().width;
-      if (w && fw && Math.abs(w - fw) > 40) return;
-      (hrHeights[f.id] = hrHeights[f.id] || []).push([Date.now(), h]);
-      f._hrLast = h;
-      hrUnpark(f);
-      hrApply(f);
+      if (w && fw && Math.abs(w - fw) > 40) return; // measured while parked at another width
+      if (h > f._hrH + 10) hrSet(f, h + 4);
     });
-    // form_embed.js parks each iframe off-screen (left:-9999px, hidden) until it loads, and sometimes never
-    // brings it back. Once the calendar talks to us, or after 6 seconds, put it back in place.
-    var hrUnpark = function (f) {
-      if (f.style.left !== '-9999px' && f.style.visibility !== 'hidden') return;
-      ['position', 'left', 'opacity', 'visibility', 'pointer-events'].forEach(function (k) { f.style.removeProperty(k); });
-    };
-    setTimeout(function () {
-      Array.prototype.forEach.call(document.querySelectorAll('.form-card iframe'), function (f) {
-        hrUnpark(f);
-        if (window.innerWidth < 600 && parseInt(f.style.minHeight || '0', 10) < 800) { f.style.minHeight = '800px'; f.style.maxHeight = '800px'; }
-      });
+    setTimeout(function () { // in case the calendar never talks to us
+      Array.prototype.forEach.call(document.querySelectorAll('.form-card iframe'), hrUnpark);
     }, 6000);
   }
 
