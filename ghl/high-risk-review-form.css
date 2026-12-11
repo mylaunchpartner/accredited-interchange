@@ -106,7 +106,7 @@ html, body { background: transparent !important; }
 
 /* Inside the Account Review calendar widget (form shown before the time picker, Dec 11, 2026):
    hide GHL's widget frame so the card looks like the Option A form, and match its button to ours. */
-.hl-app .appointment_widgets--revamp--inner.direct-widget { border: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: 0 !important; }
+.hl-app .appointment_widgets--revamp--inner.direct-widget, .hl-app .appointment_widgets--revamp--inner.appointment_widgets--revamp--inner { border: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: 0 !important; }
 .hl-app .appointment_widgets--revamp--inner .appointment_widgets--revamp--container.form-step > .appointment_widgets--revamp--info-container.show { display: none !important; }
 .hl-app .appointment_widgets--revamp--inner .appointment_widgets--revamp--steps.custom-form .custom-form-title { display: none !important; }
 .hl-app .appointment_widgets--revamp--inner .appointment_widgets--revamp--steps.custom-form .hl_form-builder--main.hl_form-builder--main-full { padding: 0 !important; }
@@ -118,3 +118,6 @@ html, body { background: transparent !important; }
   font-family: Inter, Arial, Helvetica, sans-serif !important; font-size: 15px !important; font-weight: 700 !important; box-shadow: none !important; color: #FFFFFF !important;
 }
 .hl-app .appointment_widgets--revamp--inner .widgets-action-buttons .btn.btn-schedule:hover { background: #3730A3 !important; border-color: #3730A3 !important; }
+
+/* Also in GHL (Dec 11, 2026): Advanced > Form border style = none, shadow 0/0/0 (the form's own shadow drew a faint box inside the widget). */
+.hl-app #_builder-form .form-builder--wrap, .hl-app #_builder-form .ghl-form-wrap, .hl-app .ghl-form-wrap { border: 0 !important; box-shadow: none !important; }
