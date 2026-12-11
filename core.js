@@ -176,6 +176,10 @@
       var h = parseInt(parts[1], 10);
       if (!f || !f.closest('.form-card') || !(h > 200)) return;
       if (parts[3] === 'init') { hrUnpark(f); return; } // the first message carries a placeholder height (700)
+      hrUnpark(f);
+      // Only trust heights measured at the frame's real width (some come from while it was parked elsewhere).
+      var w = parseInt(parts[2], 10), fw = f.getBoundingClientRect().width;
+      if (w && fw && Math.abs(w - fw) > 40) return;
       (hrHeights[f.id] = hrHeights[f.id] || []).push([Date.now(), h]);
       hrUnpark(f);
       hrApply(f);
