@@ -167,8 +167,13 @@
       setTimeout(function () {
         card.innerHTML = '<p class="form-title">Pick a time for your review call</p>' +
           '<p class="form-sub">Thanks, we have your details. Choose a time that works for you.</p>' +
-          '<iframe class="cal" src="https://api.leadconnectorhq.com/widget/booking/' + HR_CAL + '" allow="payment" scrolling="no" ' +
+          '<iframe class="cal" src="https://api.leadconnectorhq.com/widget/booking/' + HR_CAL + '" allow="payment" scrolling="yes" ' +
           'id="' + HR_CAL + '_hr' + Date.now() + '" title="Book your high-risk review call"></iframe>';
+        // form_embed.js only sizes iframes that exist when it runs, so load it again for the new calendar.
+        // Until it does, scrolling="yes" lets people scroll inside the calendar to reach the booking button.
+        var fe = document.createElement('script');
+        fe.src = 'https://link.msgsndr.com/js/form_embed.js?hr=' + Date.now();
+        document.body.appendChild(fe);
         card.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 900);
     });
