@@ -155,7 +155,9 @@
   function hrBooking() {
     window.addEventListener('message', function (e) {
       var d = e.data;
-      if (!d || d[0] !== 'set-sticky-contacts') return;
+      // Only the submit-success message: ["set-sticky-contacts", "embedded_iframe_<id>", ...]. The plain "_ud" one
+      // can also come from a sticky-contact prefill for a returning visitor.
+      if (!d || d[0] !== 'set-sticky-contacts' || String(d[1]).indexOf('embedded_iframe_') !== 0) return;
       var card = null;
       mount.querySelectorAll('[data-hr-card] iframe').forEach(function (f) {
         if (f.contentWindow === e.source) card = f.closest('[data-hr-card]');
