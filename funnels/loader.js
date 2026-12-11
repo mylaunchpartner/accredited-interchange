@@ -57,7 +57,7 @@
     }).catch(function (err) {
       if (window.console) console.error('[ACL loader]', err);
       clearTimeout(revealTimer); reveal();
-      mount.innerHTML = '<p style="padding:80px 24px;text-align:center;font:16px/1.6 -apple-system,sans-serif;color:#0F1222">' +
+      mount.innerHTML = '<p style="padding:80px 24px;text-align:center;font:16px/1.6 -apple-system,sans-serif;color:#141433">' +
         'Sorry, this page didn’t load. Please refresh, or email <a href="mailto:support@accreditedpci.com">support@accreditedpci.com</a>.</p>';
     });
     return;
@@ -98,7 +98,7 @@
   }).catch(function (err) {
     if (window.console) console.error('[ACL loader]', err);
     clearTimeout(revealTimer); reveal();
-    mount.innerHTML = '<p style="padding:80px 24px;text-align:center;font:16px/1.6 -apple-system,sans-serif;color:#0F1222">' +
+    mount.innerHTML = '<p style="padding:80px 24px;text-align:center;font:16px/1.6 -apple-system,sans-serif;color:#141433">' +
       'Sorry, this page didn’t load. Please refresh, or email <a href="mailto:support@accreditedpci.com">support@accreditedpci.com</a>.</p>';
   });
 })();

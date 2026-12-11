@@ -148,4 +148,4 @@ Payroll page (`/payroll-services`, `pages/payroll.html`): `payroll-hero.jpg` ("S
 
 ## Design
 
-Layout matches starfipay.com; styling keeps Accredited's own identity: Space Grotesk headings, Inter body, indigo `#4F46FF` for actions, deep indigo `#161335` for dark bands, green `#12B76A`/`#2FD08A` for payroll and savings. Avoid pill labels above headings, colored words inside headlines, glow gradients, scroll-in animations and graph-paper backgrounds.
+Layout matches starfipay.com; styling keeps Accredited's own identity: Space Grotesk headings, Inter body, brand colors from the Accredited design system: indigo `#4F46E5` for actions (hover `#3730A3`), ink `#141433` for dark bands, green `#16B866` for rules and payroll, mint `#3DDC84` for accents on dark (aligned Dec 11, 2026). Avoid pill labels above headings, colored words inside headlines, glow gradients, scroll-in animations and graph-paper backgrounds.

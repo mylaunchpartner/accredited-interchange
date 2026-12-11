@@ -225,7 +225,7 @@
       if (window.console) console.error('[AI loader]', err);
       mount.style.minHeight = '';
       clearTimeout(revealTimer); reveal();
-      mount.innerHTML = '<p style="padding:80px 24px;text-align:center;font:16px/1.6 -apple-system,sans-serif;color:#0F1222">' +
+      mount.innerHTML = '<p style="padding:80px 24px;text-align:center;font:16px/1.6 -apple-system,sans-serif;color:#141433">' +
         'Sorry, this page didn’t load. Please refresh, or <a href="/contact-us">contact us</a>.</p>';
     });
 })();
