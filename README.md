@@ -31,6 +31,26 @@ Page titles and meta descriptions are set in GHL (builder → SEO & AI search op
 
 Preview a GHL page before the domain points to it: `https://sites.leadconnectorhq.com/preview/<GHL page ID>?notrack=true`
 
+## High-risk landing pages (SEO, Dec 2026)
+
+Six pages aimed at high-risk keywords, built from the Dec 10, 2026 handoff (plan, wording guide, page copy). Each is a GHL website page with one Custom Code element. Paste `seo/embeds/<data-page>.html` into it (it carries the crawlable copy plus breadcrumb, Service and FAQPage structured data, and the loader).
+
+| Live URL | `data-page` / file | Title tag | Meta description |
+|---|---|---|---|
+| `/high-risk-merchant-account` (hub) | `high-risk-merchant-account` | High-Risk Merchant Accounts, Including MATCH-Listed | High-risk merchant account help for MATCH-listed, RUO, CBD and gaming businesses, with Mastercard and Visa acceptance and one point of contact. |
+| `/match-list-merchant-account` | `match-list-merchant-account` | Merchant Accounts for MATCH-Listed Businesses | MATCH list merchant account help: we've helped MATCH-listed merchants get approved for high-risk accounts that accept Mastercard and Visa. |
+| `/peptide-payment-processing` | `peptide-payment-processing` | RUO Peptide Payment Processing and Merchant Accounts | Peptide payment processing for research use only (RUO) sellers: what banks review, how to keep your site compliant, and help for MATCH-listed sellers. |
+| `/cbd-merchant-account` | `cbd-merchant-account` | CBD and Hemp Merchant Accounts and Payment Processing | CBD merchant account and payment processing for hemp brands: what banks review, the FDA and FTC rules behind it, and help if you've been shut down. |
+| `/gaming-merchant-account` | `gaming-merchant-account` | Gaming and Gambling Merchant Accounts | Gambling merchant account help for online casinos, sweepstakes, skill games, fantasy sports, bingo and lottery, including MATCH-listed operators. |
+| `/high-risk-industries` | `high-risk-industries` | High-Risk Industries We Work With | Merchant accounts for high-risk industries: nutraceuticals, vape, crypto, telemarketing, debt relief, credit repair, ticket brokers, precious metals and more. |
+
+- **Look:** the Accredited Interchange brand book (Dec 7, 2026): hero gradient with the second headline line in mint, green/indigo stripe, ink closing band. Shared styles are `partials/landing.css`; `core.js` loads it only for these pages (the `LANDING` list).
+- **Form:** `partials/hr-form.html`, placed wherever a page has `<!--ai:hr-form-->` (hero and closing band). It is the contact form `GTv5oyghEW1j6kvJYelQ` for now. To switch all six pages to a dedicated high-risk form, change the form ID in that one file. The second copy on each page is a plain iframe that GHL's `form_embed.js` sizes on its own; never add `loading="lazy"` to either (GHL parks iframes off-screen until they load, so a lazy one never appears).
+- **Wording:** every claim follows the approved wording guide: no rates, reserves, approval odds or timelines, bank or processor names, testimonials, or MATCH removal. Where a page says "We've helped MATCH-listed merchants get approved…", it also says "The acquiring bank makes the approval decision."
+- **Full width:** like every page, the loader flattens GHL's section, row and column wrappers. Tested inside a padded, 1170px-capped GHL-style container at 1440px and 390px: the page runs edge to edge with no sideways scroll.
+- **Not done yet:** the header's "Specialty processing" menu still lists only the old RUO page. Add the new pages there once they are live in GHL, so the shared header never links to a page that doesn't exist.
+- Preview: `https://mylaunchpartner.github.io/accredited-interchange/?page=high-risk-merchant-account` (or any `data-page` above).
+
 ## Booking funnel (book a call)
 
 A one-step GHL funnel for booking a call with the team. The step holds one Custom Code element with the standard embed:

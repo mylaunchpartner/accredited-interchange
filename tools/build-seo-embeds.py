@@ -35,7 +35,18 @@ PAGES = {
     'blog': ('/blog', 'Blog'),
     'payroll': ('/payroll-services', 'Payroll services'),
     'insurance': ('/business-insurance', 'Business insurance'),
+    'high-risk-merchant-account': ('/high-risk-merchant-account', 'High-risk merchant accounts'),
+    'match-list-merchant-account': ('/match-list-merchant-account', 'MATCH-listed merchants'),
+    'peptide-payment-processing': ('/peptide-payment-processing', 'RUO peptide payment processing'),
+    'cbd-merchant-account': ('/cbd-merchant-account', 'CBD and hemp merchant accounts'),
+    'gaming-merchant-account': ('/gaming-merchant-account', 'Gaming and gambling merchant accounts'),
+    'high-risk-industries': ('/high-risk-industries', 'High-risk industries'),
 }
+
+# High-risk landing pages sit under the hub in the breadcrumb trail
+HUB = 'high-risk-merchant-account'
+UNDER_HUB = {'match-list-merchant-account', 'peptide-payment-processing', 'cbd-merchant-account',
+             'gaming-merchant-account', 'high-risk-industries'}
 
 KEEP = {'h1', 'h2', 'h3', 'h4', 'p', 'ul', 'ol', 'li', 'dl', 'dt', 'dd', 'a', 'strong', 'em', 'b',
         'br', 'section', 'article', 'header', 'footer', 'nav', 'figure', 'figcaption', 'address',
@@ -106,6 +117,18 @@ def services_schema(page, url):
         svcs = [('Payroll services', 'Automated, compliant payroll for small and midsize businesses: scheduled pay runs with no per-run fees, payroll tax filing in all 50 states, direct deposit, an employee portal, and W-2s and 1099s.')]
     elif page == 'insurance':
         svcs = [('Business insurance', 'Business insurance shopped across top-rated carriers and placed for you: general liability, workers’ compensation, commercial auto, professional liability, business owner’s policies and group benefits.')]
+    elif page == 'high-risk-merchant-account':
+        svcs = [('High-risk merchant accounts', 'High-risk merchant account help, including for MATCH-listed businesses: file review and preparation for accounts that accept Mastercard and Visa, on transparent interchange-plus pricing with one point of contact.')]
+    elif page == 'match-list-merchant-account':
+        svcs = [('Merchant accounts for MATCH-listed businesses', 'Help for merchants on the Mastercard MATCH list: history and reason-code review, file preparation and placement with acquirers that consider MATCH-listed businesses.')]
+    elif page == 'peptide-payment-processing':
+        svcs = [('RUO peptide payment processing', 'Payment processing help for research use only (RUO) sellers: website review, file preparation and placement with acquirers that consider RUO businesses.')]
+    elif page == 'cbd-merchant-account':
+        svcs = [('CBD and hemp merchant accounts', 'Merchant account help for hemp-derived CBD brands and retailers: product and site review, file preparation and placement with acquirers that consider hemp-derived CBD.')]
+    elif page == 'gaming-merchant-account':
+        svcs = [('Gaming and gambling merchant accounts', 'Merchant account help for gaming operators that are legal where they operate and licensed where required: online casino, sportsbook, sweepstakes, skill games, fantasy sports, bingo and lottery.')]
+    elif page == 'high-risk-industries':
+        svcs = [('High-risk merchant accounts by industry', 'Merchant account help for nutraceuticals, vape, crypto, telemarketing, debt relief, debt collection, credit repair, ticket brokers, precious metals and subscription businesses.')]
     else:
         return []
     return [{'@context': 'https://schema.org', '@type': 'Service', 'name': n, 'description': d,
@@ -116,8 +139,11 @@ def services_schema(page, url):
 def breadcrumb(page):
     path, name = PAGES[page]
     items = [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'}]
+    if page in UNDER_HUB:
+        hp, hn = PAGES[HUB]
+        items.append({'@type': 'ListItem', 'position': 2, 'name': hn, 'item': SITE + hp})
     if page != 'home':
-        items.append({'@type': 'ListItem', 'position': 2, 'name': name, 'item': SITE + path})
+        items.append({'@type': 'ListItem', 'position': len(items) + 1, 'name': name, 'item': SITE + path})
     return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': items}
 
 

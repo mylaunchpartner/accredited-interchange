@@ -20,8 +20,14 @@
     '/specialty-peptide-payment-processing': 'peptides', '/privacy-policy': 'privacy',
     '/terms-of-service': 'terms', '/about': 'about', '/ownership': 'ownership',
     '/samantha-martinez': 'samantha-martinez', '/blog': 'blog',
-    '/payroll-services': 'payroll', '/business-insurance': 'insurance'
+    '/payroll-services': 'payroll', '/business-insurance': 'insurance',
+    '/high-risk-merchant-account': 'high-risk-merchant-account', '/match-list-merchant-account': 'match-list-merchant-account',
+    '/peptide-payment-processing': 'peptide-payment-processing', '/cbd-merchant-account': 'cbd-merchant-account',
+    '/gaming-merchant-account': 'gaming-merchant-account', '/high-risk-industries': 'high-risk-industries'
   };
+  // High-risk landing pages share partials/landing.css and the form in partials/hr-form.html
+  var LANDING = ['high-risk-merchant-account', 'match-list-merchant-account', 'peptide-payment-processing',
+    'cbd-merchant-account', 'gaming-merchant-account', 'high-risk-industries'];
   var urlPath = location.pathname.replace(/\/+$/, '') || '/';
   if (urlPath.indexOf('/blog') === 0) urlPath = '/blog';
   var page = (mount.getAttribute('data-page') || PATHS[urlPath] || 'home').replace(/[^a-z0-9-]/gi, '');
@@ -34,7 +40,8 @@
 
   // Pages with a GHL form or calendar: open connections to GHL's hosts now, while the
   // page files are still loading, so the embedded widget starts faster when it's added.
-  if (page === 'contact' || page === 'message-received' || page === 'book' || page === 'book-partner') {
+  var isLanding = LANDING.indexOf(page) !== -1;
+  if (isLanding || page === 'contact' || page === 'message-received' || page === 'book' || page === 'book-partner') {
     ['https://api.leadconnectorhq.com', 'https://stcdn.leadconnectorhq.com', 'https://backend.leadconnectorhq.com',
      'https://link.msgsndr.com', 'https://challenges.cloudflare.com'].forEach(function (h) {
       var l = document.createElement('link'); l.rel = 'preconnect'; l.href = h; l.crossOrigin = '';
@@ -146,14 +153,21 @@
     get('partials/header.html'),
     get('partials/footer.html'),
     get('partials/nap.html'),
-    get('partials/shell.css')
+    get('partials/shell.css'),
+    isLanding ? get('partials/landing.css') : '',
+    isLanding ? get('partials/hr-form.html') : ''
   ])
     .then(function (p) {
       var html = p[0]
         .replace('<!--ai:header-->', p[1])
         .replace('<!--ai:footer-->', p[2]);
       html = html.split('<!--ai:nap-->').join(p[3]);
-      mount.innerHTML = '<style>' + p[4] + '</style>' + html;
+      if (isLanding) {
+        // First form on the page: GHL's auto-sizing embed. Later copies: the plain iframe (see partials/hr-form.html).
+        var forms = p[6].split('<!--ai:split-->'), n = 0;
+        html = html.replace(/<!--ai:hr-form-->/g, function () { return forms[n++ ? 1 : 0] || forms[0]; });
+      }
+      mount.innerHTML = '<style>' + p[4] + p[5] + '</style>' + html;
       mount.style.minHeight = '';
       // Show the page on the next frames, once the injected styles have been applied
       requestAnimationFrame(function () { requestAnimationFrame(function () { clearTimeout(revealTimer); reveal(); }); });
