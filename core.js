@@ -148,6 +148,20 @@
     }
   }
 
+  // High-risk landing pages: the booking calendar reports its height as "[iFrameSizer]<iframe id>:<height>:..."
+  // messages. GHL's form_embed.js sometimes misses them (seen on phones), leaving a short box you scroll inside,
+  // so apply the height here too.
+  if (isLanding) {
+    window.addEventListener('message', function (e) {
+      if (typeof e.data !== 'string' || e.data.indexOf('[iFrameSizer]') !== 0) return;
+      if (!/leadconnectorhq\.com|msgsndr\.com/.test(String(e.origin))) return;
+      var parts = e.data.slice(13).split(':');
+      var f = document.getElementById(parts[0]);
+      var h = parseInt(parts[1], 10);
+      if (f && f.closest('.form-card') && h > 200) f.style.height = (h + 4) + 'px';
+    });
+  }
+
   Promise.all([
     get('pages/' + page + '.html'),
     get('partials/header.html'),
