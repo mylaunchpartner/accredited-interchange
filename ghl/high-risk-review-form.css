@@ -2,7 +2,7 @@
    Source of truth for the form's Custom CSS. Edit here first, then paste into the GHL form builder
    (Styles > Custom CSS) and Save. Matches the Option A mockup: two-column rows, grey-bordered fields,
    segmented Yes / No / Not sure, full-width indigo button, small consent text.
-   Layout (wider than 360px):  Name | Business name,  Email | Phone,  Industry,  MATCH-listed?,  consent,  button. */
+   Layout (wider than 360px):  Name | Business name,  Email | Phone,  Industry,  MATCH-listed?,  How did you hear about us?,  consent,  button. */
 
 html, body { background: transparent !important; }
 #_builder-form, #_builder-form .form-builder--wrap, #_builder-form .form-side {
@@ -32,8 +32,9 @@ html, body { background: transparent !important; }
 #_builder-form .fields-container > .form-field-wrapper:has(input[name="phone"]) { order: 4; }
 #_builder-form .fields-container > .form-field-wrapper:has(#BSe3S04ZD06jLZmC6Pfr) { order: 5; }
 #_builder-form .fields-container > .form-field-wrapper:has([id^="oPxfbolma1bec32CSiTN"]) { order: 6; }
-#_builder-form .fields-container > .form-field-wrapper:has(.form-builder--btn-submit) { order: 7; margin-bottom: 10px !important; }
-#_builder-form .fields-container > .form-field-wrapper:has(.terms-and-conditions) { order: 8; margin-bottom: 0 !important; }
+#_builder-form .fields-container > .form-field-wrapper:has(#wUA3JpsxcUfyhXMcCmee) { order: 7; } /* How did you hear about us? (optional, added Dec 11, 2026) */
+#_builder-form .fields-container > .form-field-wrapper:has(.form-builder--btn-submit) { order: 8; margin-bottom: 10px !important; }
+#_builder-form .fields-container > .form-field-wrapper:has(.terms-and-conditions) { order: 9; margin-bottom: 0 !important; }
 
 /* Labels */
 #_builder-form label.field-label, #_builder-form .form-builder--item > label {

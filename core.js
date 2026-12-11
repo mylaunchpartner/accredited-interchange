@@ -154,7 +154,7 @@
   // So: start at the form's known height (800px on phones where the fields stack, 560px otherwise) and only grow
   // when the calendar reports more than that (e.g. the time-picker step).
   if (isLanding) {
-    var hrBase = function () { return window.innerWidth < 600 ? 800 : 560; };
+    var hrBase = function () { return window.innerWidth < 600 ? 860 : 620; };
     var hrSet = function (f, px) { f._hrH = px; f.style.minHeight = px + 'px'; f.style.maxHeight = px + 'px'; };
     var hrUnpark = function (f) {
       if (f.style.left === '-9999px' || f.style.visibility === 'hidden') {
