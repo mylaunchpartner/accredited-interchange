@@ -149,16 +149,29 @@
   }
 
   // High-risk landing pages: the booking calendar reports its height as "[iFrameSizer]<iframe id>:<height>:..."
-  // messages. GHL's form_embed.js sometimes misses them (seen on phones), leaving a short box you scroll inside,
-  // so apply the height here too.
+  // messages. GHL's form_embed.js sometimes misses or misreads them (seen on phones: a short box you scroll
+  // inside, or even 5px). So set min-height ourselves from the tallest height reported in the last 2.5 seconds;
+  // form_embed.js never touches min-height, so it can't shrink the box below that.
   if (isLanding) {
+    var hrHeights = {};
+    var hrApply = function (f) {
+      var now = Date.now(), list = (hrHeights[f.id] || []).filter(function (x) { return now - x[0] < 2500; });
+      hrHeights[f.id] = list;
+      if (!list.length) return;
+      var tallest = Math.max.apply(null, list.map(function (x) { return x[1]; }));
+      f.style.minHeight = (tallest + 4) + 'px';
+      clearTimeout(f._hrT);
+      f._hrT = setTimeout(function () { hrApply(f); }, 2600);
+    };
     window.addEventListener('message', function (e) {
       if (typeof e.data !== 'string' || e.data.indexOf('[iFrameSizer]') !== 0) return;
       if (!/leadconnectorhq\.com|msgsndr\.com/.test(String(e.origin))) return;
       var parts = e.data.slice(13).split(':');
       var f = document.getElementById(parts[0]);
       var h = parseInt(parts[1], 10);
-      if (f && f.closest('.form-card') && h > 200) f.style.height = (h + 4) + 'px';
+      if (!f || !f.closest('.form-card') || !(h > 200)) return;
+      (hrHeights[f.id] = hrHeights[f.id] || []).push([Date.now(), h]);
+      hrApply(f);
     });
   }
 
