@@ -171,8 +171,18 @@
       var h = parseInt(parts[1], 10);
       if (!f || !f.closest('.form-card') || !(h > 200)) return;
       (hrHeights[f.id] = hrHeights[f.id] || []).push([Date.now(), h]);
+      hrUnpark(f);
       hrApply(f);
     });
+    // form_embed.js parks each iframe off-screen (left:-9999px, hidden) until it loads, and sometimes never
+    // brings it back. Once the calendar talks to us, or after 6 seconds, put it back in place.
+    var hrUnpark = function (f) {
+      if (f.style.left !== '-9999px' && f.style.visibility !== 'hidden') return;
+      ['position', 'left', 'opacity', 'visibility', 'pointer-events'].forEach(function (k) { f.style.removeProperty(k); });
+    };
+    setTimeout(function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.form-card iframe'), hrUnpark);
+    }, 6000);
   }
 
   Promise.all([
