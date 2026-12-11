@@ -160,7 +160,7 @@
       if (f.style.left === '-9999px' || f.style.visibility === 'hidden') {
         ['position', 'left', 'opacity', 'visibility', 'pointer-events'].forEach(function (k) { f.style.removeProperty(k); });
       }
-      if (!f._hrH) hrSet(f, hrBase());
+      if (!f._hrH) { hrSet(f, hrBase()); f._hrT0 = Date.now(); }
     };
     window.addEventListener('message', function (e) {
       if (typeof e.data !== 'string' || e.data.indexOf('[iFrameSizer]') !== 0) return;
@@ -173,6 +173,8 @@
       if (parts[3] === 'init' || !(h > 200)) return; // init carries a placeholder height (700)
       var w = parseInt(parts[2], 10), fw = f.getBoundingClientRect().width;
       if (w && fw && Math.abs(w - fw) > 40) return; // measured while parked at another width
+      // Ignore growth during the first 4s: those reports echo the box form_embed.js made before we capped it.
+      if (Date.now() - f._hrT0 < 4000) return;
       if (h > f._hrH + 10) hrSet(f, h + 4);
     });
     setTimeout(function () { // in case the calendar never talks to us
