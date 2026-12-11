@@ -157,8 +157,10 @@
     var hrApply = function (f) {
       var now = Date.now(), list = (hrHeights[f.id] || []).filter(function (x) { return now - x[0] < 2500; });
       hrHeights[f.id] = list;
-      if (!list.length) return;
-      var tallest = Math.max.apply(null, list.map(function (x) { return x[1]; }));
+      // While heights are still coming in, use the tallest recent one; once it's quiet, settle on the last one
+      // (the calendar briefly reports a tall height while it loads).
+      var tallest = list.length ? Math.max.apply(null, list.map(function (x) { return x[1]; })) : f._hrLast;
+      if (!tallest) return;
       // Heights measured while parked (wider than the card) can come in short on phones, so never go below
       // the form's real phone height (about 780px when the fields stack).
       var floor = window.innerWidth < 600 ? 800 : 0;
@@ -166,7 +168,7 @@
       f.style.minHeight = px;
       f.style.maxHeight = px; // form_embed.js sometimes sets a taller height; cap it to what the calendar reports
       clearTimeout(f._hrT);
-      f._hrT = setTimeout(function () { hrApply(f); }, 2600);
+      if (list.length) f._hrT = setTimeout(function () { hrApply(f); }, 2600);
     };
     window.addEventListener('message', function (e) {
       if (typeof e.data !== 'string' || e.data.indexOf('[iFrameSizer]') !== 0) return;
@@ -181,6 +183,7 @@
       var w = parseInt(parts[2], 10), fw = f.getBoundingClientRect().width;
       if (w && fw && Math.abs(w - fw) > 40) return;
       (hrHeights[f.id] = hrHeights[f.id] || []).push([Date.now(), h]);
+      f._hrLast = h;
       hrUnpark(f);
       hrApply(f);
     });
