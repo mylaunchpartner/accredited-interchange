@@ -159,7 +159,10 @@
       hrHeights[f.id] = list;
       if (!list.length) return;
       var tallest = Math.max.apply(null, list.map(function (x) { return x[1]; }));
-      f.style.minHeight = (tallest + 4) + 'px';
+      // Heights measured while parked (wider than the card) can come in short on phones, so never go below
+      // the form's real phone height (about 780px when the fields stack).
+      var floor = window.innerWidth < 600 ? 800 : 0;
+      f.style.minHeight = Math.max(tallest + 4, floor) + 'px';
       clearTimeout(f._hrT);
       f._hrT = setTimeout(function () { hrApply(f); }, 2600);
     };
@@ -181,7 +184,10 @@
       ['position', 'left', 'opacity', 'visibility', 'pointer-events'].forEach(function (k) { f.style.removeProperty(k); });
     };
     setTimeout(function () {
-      Array.prototype.forEach.call(document.querySelectorAll('.form-card iframe'), hrUnpark);
+      Array.prototype.forEach.call(document.querySelectorAll('.form-card iframe'), function (f) {
+        hrUnpark(f);
+        if (window.innerWidth < 600 && parseInt(f.style.minHeight || '0', 10) < 800) f.style.minHeight = '800px';
+      });
     }, 6000);
   }
 
