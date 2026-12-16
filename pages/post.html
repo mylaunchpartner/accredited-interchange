@@ -188,9 +188,22 @@ body{-webkit-font-smoothing:antialiased}
         tb.parentNode.insertBefore(w, tb); w.appendChild(tb);
       });
     }
+    if (!document.getElementById('pp-read').textContent) {
+      [800, 2000, 4500].forEach(function (ms) { setTimeout(readTime, ms); });
+    }
     var cover = box.querySelector('.blog-cover-image-container img');
     if (!cover || !cover.getAttribute('src')) box.classList.add('pp-nocover');
     return true;
+  }
+  function readTime() {
+    var body = document.querySelector('.blog-html-container-single #blogPostContent');
+    var r = document.getElementById('pp-read');
+    if (!body || !r || r.textContent) return;
+    var words = (body.textContent || '').split(/\s+/).filter(Boolean).length;
+    if (words > 150) {
+      r.textContent = Math.max(1, Math.round(words / 230)) + ' min read';
+      r.hidden = false; document.getElementById('pp-read-sep').hidden = false;
+    }
   }
   if (!wire()) {
     var n = 0, iv = setInterval(function () { if (wire() || ++n > 40) clearInterval(iv); }, 150);
