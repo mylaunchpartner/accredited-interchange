@@ -1,0 +1,197 @@
+<style>
+/* ---------- Blog post pages (/post/<slug>) ----------
+   The GHL blog-post template holds one Custom Code element (data-page="post") above
+   GHL's own Blog Content element. This file adds the site header, a dark title band,
+   restyles GHL's article (cover, title, meta, body) into the site's look, and appends
+   an author box, a call to action and the footer below the article. */
+:root{--indigo:#4F46E5;--indigo-mid:#3730A3;--indigo-dark:#141433;--indigo-tint:#EEF0FF;--ink:#141433;--body-c:#3F4458;--muted:#868C9F;--border:#E7E8F2;--white:#FFFFFF;--paper:#F7F7FC}
+html,body{background:var(--paper)!important}
+body{-webkit-font-smoothing:antialiased}
+
+/* Title band */
+.pp-hero{background:var(--indigo-dark);padding:128px 0 150px;font-family:'Inter',sans-serif;position:relative}
+.pp-wrap{max-width:860px;margin:0 auto;padding:0 32px}
+.pp-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin:0 0 22px}
+.pp-crumbs a{color:#C7C4FF;text-decoration:none}
+.pp-crumbs a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.pp-crumbs span{color:rgba(255,255,255,.35)}
+.pp-hero h1.pp-title{font-family:'Space Grotesk',sans-serif!important;font-size:clamp(32px,4.4vw,50px)!important;font-weight:700!important;color:#fff!important;line-height:1.08!important;letter-spacing:-.025em!important;margin:0!important;padding:0!important;text-transform:none!important;text-align:left!important}
+.pp-meta{display:flex;align-items:center;gap:12px;margin-top:28px;color:rgba(255,255,255,.72);font-size:14px;flex-wrap:wrap}
+.pp-meta img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.85)}
+.pp-meta a{color:#fff;font-weight:600;text-decoration:none}
+.pp-meta a:hover{text-decoration:underline;text-underline-offset:3px}
+.pp-meta .pp-dot{color:rgba(255,255,255,.3)}
+
+/* GHL's wrappers around the article: full width, no padding or borders */
+.c-section:has(.c-blog-content),.c-row:has(.c-blog-content),.c-column:has(.c-blog-content),
+.c-section:has(.c-blog-content)>.inner,.c-row:has(.c-blog-content)>.inner,.c-column:has(.c-blog-content)>.inner,
+.c-blog-content{padding:0!important;margin:0!important;border:0!important;max-width:none!important;width:100%!important;background:transparent!important;box-shadow:none!important}
+#preview-container,.hl_page-preview--content{background:var(--paper)!important}
+
+/* The article card */
+.c-blog-content .blog-html-container-single{max-width:860px!important;width:auto!important;margin:-110px auto 0!important;padding:0 32px!important;background:transparent!important;border:0!important;position:relative;z-index:2;font-family:'Inter',sans-serif!important;box-sizing:border-box}
+.blog-html-container-single .blog-cover-image-container{width:100%!important;margin:0 0 0!important;border-radius:20px 20px 0 0;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,20,51,.45);background:#fff;line-height:0}
+.blog-html-container-single .blog-cover-image-container img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:1200/630;object-fit:cover;display:block;margin:0!important;border-radius:0!important}
+.blog-html-container-single>h1.blog-content-title,.blog-html-container-single>.meta-section-1{display:none!important}
+.blog-html-container-single #blogPostContent{background:#fff;border:1px solid var(--border);border-top:0;border-radius:0 0 20px 20px;padding:48px 56px 56px!important;margin:0!important;color:var(--body-c)!important;font-family:'Inter',sans-serif!important;font-size:17px!important;line-height:1.75!important}
+.blog-html-container-single.pp-nocover #blogPostContent{border-top:1px solid var(--border);border-radius:20px}
+
+/* Article typography */
+#blogPostContent [class*="border-rounded"][class*="text-center"]{display:none!important}
+#blogPostContent p,#blogPostContent li,#blogPostContent td,#blogPostContent th{font-family:'Inter',sans-serif!important;font-size:17px!important;line-height:1.75!important;color:var(--body-c)!important}
+#blogPostContent p{margin:0 0 20px!important}
+#blogPostContent h2,#blogPostContent h3,#blogPostContent h4{font-family:'Space Grotesk',sans-serif!important;color:var(--ink)!important;letter-spacing:-.015em!important;text-transform:none!important}
+#blogPostContent h2{font-size:28px!important;line-height:1.2!important;font-weight:700!important;margin:48px 0 16px!important;padding-top:4px}
+#blogPostContent h3{font-size:21px!important;line-height:1.3!important;font-weight:700!important;margin:32px 0 12px!important}
+#blogPostContent h4{font-size:18px!important;font-weight:600!important;margin:24px 0 10px!important}
+#blogPostContent strong,#blogPostContent b{color:var(--ink)!important;font-weight:600!important}
+#blogPostContent a{color:var(--indigo)!important;text-decoration:underline!important;text-decoration-color:rgba(79,70,229,.35)!important;text-underline-offset:3px;font-weight:500}
+#blogPostContent a:hover{text-decoration-color:var(--indigo)!important}
+#blogPostContent ul,#blogPostContent ol{margin:0 0 24px!important;padding-left:26px!important}
+#blogPostContent li{margin:0 0 10px!important;padding-left:4px}
+#blogPostContent ul li::marker{color:var(--indigo)}
+#blogPostContent ol li::marker{color:var(--indigo);font-weight:700;font-family:'Space Grotesk',sans-serif}
+#blogPostContent blockquote{margin:28px 0!important;padding:18px 24px!important;border-left:3px solid var(--indigo)!important;background:var(--indigo-tint)!important;border-radius:0 12px 12px 0;color:var(--ink)!important}
+#blogPostContent blockquote p:last-child{margin-bottom:0!important}
+#blogPostContent img{max-width:100%;height:auto;border-radius:12px}
+#blogPostContent hr{border:0;border-top:1px solid var(--border);margin:40px 0}
+/* Tables scroll sideways on phones instead of squashing */
+#blogPostContent table{width:100%!important;border-collapse:separate!important;border-spacing:0!important;margin:8px 0 28px!important;border:1px solid var(--border)!important;border-radius:14px;overflow:hidden;display:table}
+#blogPostContent .pp-table{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 28px}
+#blogPostContent .pp-table table{margin:0!important;min-width:520px}
+#blogPostContent th{background:var(--paper)!important;font-family:'Space Grotesk',sans-serif!important;font-size:14px!important;font-weight:700!important;color:var(--ink)!important;text-align:left!important;padding:14px 18px!important;border:0!important;border-bottom:1px solid var(--border)!important}
+#blogPostContent td{font-size:15.5px!important;padding:14px 18px!important;border:0!important;border-bottom:1px solid var(--border)!important;vertical-align:top}
+#blogPostContent tr:last-child td{border-bottom:0!important}
+
+/* Below the article */
+.pp-after{font-family:'Inter',sans-serif;background:var(--paper)}
+.pp-after .pp-wrap{padding-top:28px}
+.pp-author{display:flex;gap:20px;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px 32px}
+.pp-author img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.pp-author .pp-k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);margin:0 0 4px}
+.pp-author h3{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--ink);margin:0}
+.pp-author p{font-size:15px;line-height:1.65;color:var(--body-c);margin:8px 0 0}
+.pp-author a{color:var(--indigo);font-weight:600;text-decoration:none}
+.pp-author a:hover{text-decoration:underline;text-underline-offset:3px}
+.pp-back{display:inline-flex;align-items:center;gap:8px;margin:28px 0 0;font-size:15px;font-weight:600;color:var(--indigo);text-decoration:none}
+.pp-back:hover{text-decoration:underline;text-underline-offset:3px}
+.pp-cta{padding:40px 0 96px}
+.pp-cta-card{background:var(--indigo-dark);border-radius:24px;padding:40px 44px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.pp-cta-card h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,2.4vw,28px);font-weight:700;color:#fff;letter-spacing:-.015em;margin:0}
+.pp-cta-card p{font-size:15.5px;color:rgba(255,255,255,.72);margin:8px 0 0;max-width:520px;line-height:1.6}
+.pp-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--indigo);color:#fff!important;font-family:'Inter',sans-serif;font-weight:600;font-size:15px;padding:15px 26px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:background .2s}
+.pp-btn:hover{background:#6158F0}
+
+@media (max-width:760px){
+  .pp-hero{padding:104px 0 110px}
+  .pp-wrap{padding:0 20px}
+  .c-blog-content .blog-html-container-single{margin-top:-76px!important;padding:0 16px!important}
+  .blog-html-container-single .blog-cover-image-container{border-radius:16px 16px 0 0}
+  .blog-html-container-single #blogPostContent{padding:28px 22px 36px!important;border-radius:0 0 16px 16px}
+  #blogPostContent p,#blogPostContent li{font-size:16.5px!important}
+  #blogPostContent h2{font-size:24px!important;margin-top:38px!important}
+  .pp-author{flex-direction:column;padding:24px}
+  .pp-cta{padding-bottom:64px}
+  .pp-cta-card{padding:28px 24px}
+  .pp-btn{width:100%}
+}
+</style>
+
+<!--ai:header-->
+
+<section class="pp-hero">
+  <div class="pp-wrap">
+    <nav class="pp-crumbs" aria-label="Breadcrumb"><a href="/blog">Blog</a><span id="pp-cat-sep" hidden>/</span><a id="pp-cat" href="/blog" hidden></a></nav>
+    <div id="pp-title-slot"></div>
+    <div class="pp-meta">
+      <img src="https://mylaunchpartner.github.io/accredited-interchange/assets/samantha-martinez-accredited-interchange.jpg" alt="Samantha Martinez" width="42" height="42" onerror="this.remove()">
+      <a href="/samantha-martinez">Samantha Martinez</a>
+      <span class="pp-dot">·</span><span id="pp-date"></span>
+      <span class="pp-dot" id="pp-read-sep" hidden>·</span><span id="pp-read" hidden></span>
+    </div>
+  </div>
+</section>
+
+<div data-ai-append-body>
+  <section class="pp-after">
+    <div class="pp-wrap">
+      <div class="pp-author">
+        <img src="https://mylaunchpartner.github.io/accredited-interchange/assets/samantha-martinez-accredited-interchange.jpg" alt="Samantha Martinez" width="64" height="64" onerror="this.remove()">
+        <div>
+          <p class="pp-k">Written by</p>
+          <h3>Samantha Martinez</h3>
+          <p>President &amp; CEO of Accredited Interchange, an Arizona company helping businesses with payment processing, payroll and business insurance. <a href="/samantha-martinez">More about Samantha</a></p>
+        </div>
+      </div>
+      <a class="pp-back" href="/blog">&larr; All articles</a>
+    </div>
+    <div class="pp-cta">
+      <div class="pp-wrap">
+        <div class="pp-cta-card">
+          <div>
+            <h2>Wondering what you're really paying to process cards?</h2>
+            <p>Send us a recent statement. We'll show you the true effective rate and what you'd pay with interchange-plus pricing, with no obligation to switch.</p>
+          </div>
+          <a href="/contact-us" class="pp-btn">Get a free statement review</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--ai:footer-->
+</div>
+
+<script>
+(function () {
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function tidyDate(t) {
+    t = (t || '').replace(/^\s*Published on:?\s*/i, '').trim();
+    var d = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (d) return MON[+d[2] - 1] + ' ' + (+d[1]) + ', ' + d[3];
+    var f = t.match(/^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/);
+    if (f && FULL.indexOf(f[1]) !== -1) return MON[FULL.indexOf(f[1])] + ' ' + (+f[2]) + ', ' + f[3];
+    return t;
+  }
+  function wire() {
+    var box = document.querySelector('.blog-html-container-single');
+    if (!box) return false;
+    var h1 = box.querySelector('h1.blog-content-title');
+    var slot = document.getElementById('pp-title-slot');
+    if (h1 && slot && !slot.firstChild) {
+      var t = document.createElement('h1');
+      t.className = 'pp-title';
+      t.textContent = h1.textContent.trim();
+      slot.appendChild(t);
+    }
+    var cat = box.querySelector('.blog-category a');
+    if (cat) {
+      var c = document.getElementById('pp-cat');
+      c.textContent = cat.textContent.trim();
+      c.href = cat.getAttribute('href') || '/blog';
+      c.hidden = false; document.getElementById('pp-cat-sep').hidden = false;
+    }
+    var date = box.querySelector('.blog-date');
+    if (date) document.getElementById('pp-date').textContent = tidyDate(date.textContent);
+    var body = box.querySelector('#blogPostContent');
+    if (body) {
+      var words = (body.innerText || '').split(/\s+/).filter(Boolean).length;
+      if (words > 150) {
+        var r = document.getElementById('pp-read');
+        r.textContent = Math.max(1, Math.round(words / 230)) + ' min read';
+        r.hidden = false; document.getElementById('pp-read-sep').hidden = false;
+      }
+      body.querySelectorAll('table').forEach(function (tb) {
+        if (tb.parentElement.classList.contains('pp-table')) return;
+        var w = document.createElement('div'); w.className = 'pp-table';
+        tb.parentNode.insertBefore(w, tb); w.appendChild(tb);
+      });
+    }
+    var cover = box.querySelector('.blog-cover-image-container img');
+    if (!cover || !cover.getAttribute('src')) box.classList.add('pp-nocover');
+    return true;
+  }
+  if (!wire()) {
+    var n = 0, iv = setInterval(function () { if (wire() || ++n > 40) clearInterval(iv); }, 150);
+  }
+})();
+</script>

@@ -30,6 +30,8 @@
     'cbd-merchant-account', 'gaming-merchant-account', 'high-risk-industries'];
   var urlPath = location.pathname.replace(/\/+$/, '') || '/';
   if (urlPath.indexOf('/blog') === 0) urlPath = '/blog';
+  if (urlPath.indexOf('/post/') === 0) urlPath = '/post';
+  PATHS['/post'] = 'post';
   var page = (mount.getAttribute('data-page') || PATHS[urlPath] || 'home').replace(/[^a-z0-9-]/gi, '');
 
   mount.style.minHeight = '100vh';
