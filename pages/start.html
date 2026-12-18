@@ -1,0 +1,169 @@
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  /* Start here hub (accreditedinterchange.com/start). Link-in-bio page, no site header. */
+  html,body{background:#141433 !important}
+  .ai-start{
+    --midnight:#141433; --midnight-2:#221E4D; --card:#1C1B45; --card-hi:#25245A; --edge:#2E2D66; --edge-hi:#4F4C9A;
+    --cobalt:#4F46E5; --cobalt-deep:#3730A3; --green:#3DDC84; --green-deep:#16B866;
+    --ink:#FFFFFF; --soft:#D6D8F0; --quiet:#9EA1C7;
+    --display:'Space Grotesk',system-ui,sans-serif; --text:'Inter',system-ui,sans-serif;
+    position:relative; width:100vw; max-width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);
+    min-height:100vh; overflow:hidden; color:var(--ink); font-family:var(--text); line-height:1.45;
+    background:
+      radial-gradient(900px 520px at 50% -8%, #2A2470 0%, transparent 62%),
+      radial-gradient(700px 500px at 105% 70%, rgba(18,48,74,.9) 0%, transparent 60%),
+      var(--midnight);
+    -webkit-font-smoothing:antialiased;
+  }
+  .ai-start *,.ai-start *::before,.ai-start *::after{box-sizing:border-box}
+  .ai-start h1,.ai-start h2,.ai-start p{margin:0;padding:0}
+  .ai-start a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
+  .ai-start .glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none;animation:aiFloat 16s ease-in-out infinite}
+  .ai-start .g1{width:320px;height:320px;background:var(--cobalt);top:-90px;left:-110px}
+  .ai-start .g2{width:300px;height:300px;background:var(--green-deep);top:42%;right:-150px;opacity:.22;animation-delay:-6s}
+  @keyframes aiFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(26px,34px)}}
+
+  .ai-start main{position:relative;max-width:560px;margin:0 auto;padding:48px 20px 40px}
+
+  .ai-start header{text-align:center;margin-bottom:30px}
+  .ai-start .mark{width:96px;height:96px;margin:0 auto;border-radius:28px;padding:3px;
+    background:linear-gradient(135deg,var(--green),var(--cobalt));box-shadow:0 14px 40px -10px rgba(79,70,229,.7)}
+  .ai-start .mark img{width:100%;height:100%;border-radius:25px;display:block}
+  .ai-start h1{font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:-.03em;margin-top:18px}
+  .ai-start .tag{font-size:17px;font-weight:600;margin-top:6px;color:var(--soft)}
+  .ai-start .tag b{color:var(--green);font-weight:700;white-space:nowrap}
+  .ai-start .sub{color:var(--quiet);font-size:14px;margin-top:8px}
+
+  .ai-start .duo{display:grid;gap:12px}
+  .ai-start a.book{position:relative;display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:18px;padding:20px;
+    transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+  .ai-start a.book:hover{transform:translateY(-3px)}
+  .ai-start a.book.merchant{background:var(--green);color:var(--midnight);box-shadow:0 16px 40px -14px rgba(61,220,132,.7)}
+  .ai-start a.book.merchant:hover{background:#55E496}
+  .ai-start a.book.partner{background:var(--cobalt);color:#fff;box-shadow:0 16px 40px -14px rgba(79,70,229,.8)}
+  .ai-start a.book.partner:hover{background:#5D55F0}
+  .ai-start a.book::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
+    background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);background-size:250% 100%;animation:aiShine 5s ease-in-out infinite}
+  .ai-start a.book.partner::after{animation-delay:-2.5s}
+  @keyframes aiShine{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+  .ai-start .book .ic{flex:0 0 46px;height:46px;border-radius:13px;display:grid;place-items:center}
+  .ai-start .book.merchant .ic{background:rgba(20,20,51,.12)}
+  .ai-start .book.partner .ic{background:rgba(255,255,255,.16)}
+  .ai-start .ic svg{width:22px;height:22px}
+  .ai-start .txt{flex:1;min-width:0}
+  .ai-start .t,.ai-start .d{display:block}
+  .ai-start .who{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+  .ai-start .book .t{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.015em}
+  .ai-start .book .d{font-size:13.5px;margin-top:3px;opacity:.88}
+  .ai-start .arr{font-size:24px;line-height:1;transition:transform .18s ease}
+  .ai-start a:hover .arr{transform:translateX(4px)}
+
+  .ai-start h2{font-family:var(--text);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--quiet);
+    margin:32px 4px 12px;display:flex;align-items:center;gap:10px}
+  .ai-start h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.16),transparent)}
+
+  .ai-start .links{display:grid;gap:10px}
+  .ai-start a.card{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;background:var(--card);
+    border:1px solid var(--edge);border-radius:16px;padding:14px 16px;
+    transition:transform .18s ease,background-color .18s ease,border-color .18s ease}
+  .ai-start a.card:hover{transform:translateY(-2px);background:var(--card-hi);border-color:var(--edge-hi)}
+  .ai-start .card .ic{flex:0 0 40px;height:40px;border-radius:12px;background:rgba(79,70,229,.22);color:#B9B5FF;display:grid;place-items:center}
+  .ai-start .card .ic svg{width:20px;height:20px}
+  .ai-start .card .t{font-weight:700;font-size:15.5px}
+  .ai-start .card .d{color:var(--soft);font-size:13px;margin-top:1px}
+  .ai-start .card .arr{color:var(--quiet);font-size:20px}
+
+  .ai-start .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ai-start .grid2 a.card{position:relative;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:88px;padding:14px}
+  .ai-start .grid2 a.card::before{content:"";width:26px;height:4px;border-radius:4px;background:var(--green-deep)}
+  .ai-start .grid2 .t{font-size:14.5px;padding-right:18px}
+  .ai-start .grid2 .arr{position:absolute;right:12px;bottom:10px;font-size:18px}
+
+  .ai-start .contact{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ai-start .contact a{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:14.5px;white-space:nowrap;color:#fff;
+    padding:14px 8px;border-radius:14px;border:1px solid var(--edge);background:var(--card);transition:background-color .18s ease,border-color .18s ease}
+  .ai-start .contact a:hover{background:var(--card-hi);border-color:var(--edge-hi)}
+
+  .ai-start footer{text-align:center;color:var(--quiet);font-size:12.5px;margin-top:34px}
+  .ai-start footer a{color:var(--soft);text-decoration:none;border-bottom:1px solid var(--edge-hi)}
+  .ai-start .stripe{display:flex;height:4px;width:120px;margin:0 auto 14px;border-radius:4px;overflow:hidden}
+  .ai-start .stripe i{flex:1;background:var(--green-deep)}
+  .ai-start .stripe i+i{flex:1.6;background:var(--cobalt)}
+
+  @media (max-width:380px){.ai-start .grid2,.ai-start .contact{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){.ai-start .glow,.ai-start a.book::after{animation:none}}
+</style>
+
+<div class="ai-start">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <main>
+    <header>
+      <div class="mark"><img src="https://mylaunchpartner.github.io/accredited-interchange/assets/favicon-192.png" alt="Accredited Interchange"></div>
+      <h1>Accredited Interchange</h1>
+      <p class="tag">Payments, payroll and insurance. <b>One partner.</b></p>
+      <p class="sub">Merchant services for everyday and high-risk businesses. Pick where you want to go.</p>
+    </header>
+
+    <div class="duo">
+      <a class="book merchant" href="https://accreditedinterchange.com/book-a-call-with-accredited?utm_source=start&utm_medium=link&utm_campaign=hub">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></span>
+        <span class="txt"><span class="who">For business owners</span><span class="t">Book a merchant call</span><span class="d">Card processing, high-risk accounts and statement reviews</span></span>
+        <span class="arr">&rsaquo;</span>
+      </a>
+      <a class="book partner" href="https://accreditedinterchange.com/partner-call-with-accredited?utm_source=start&utm_medium=link&utm_campaign=hub">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span class="txt"><span class="who">For ISOs, agents and referral partners</span><span class="t">Book a partner call</span><span class="d">Talk with our team about partnering with Accredited</span></span>
+        <span class="arr">&rsaquo;</span>
+      </a>
+    </div>
+
+    <h2>What we do</h2>
+    <div class="links">
+      <a class="card" href="https://accreditedinterchange.com/?utm_source=start&utm_medium=link&utm_campaign=hub#payments">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+        <span class="txt"><span class="t">Payment processing</span><span class="d">Clear pricing you can see before you switch</span></span>
+        <span class="arr">&rsaquo;</span>
+      </a>
+      <a class="card" href="https://accreditedinterchange.com/high-risk-merchant-account?utm_source=start&utm_medium=link&utm_campaign=hub">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <span class="txt"><span class="t">High-risk merchant accounts</span><span class="d">For businesses other processors turn away</span></span>
+        <span class="arr">&rsaquo;</span>
+      </a>
+      <a class="card" href="https://accreditedinterchange.com/payroll-services?utm_source=start&utm_medium=link&utm_campaign=hub">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+        <span class="txt"><span class="t">Payroll services</span><span class="d">Payroll and HR for small businesses</span></span>
+        <span class="arr">&rsaquo;</span>
+      </a>
+      <a class="card" href="https://accreditedinterchange.com/business-insurance?utm_source=start&utm_medium=link&utm_campaign=hub">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+        <span class="txt"><span class="t">Business insurance</span><span class="d">Coverage that fits how you operate</span></span>
+        <span class="arr">&rsaquo;</span>
+      </a>
+    </div>
+
+    <h2>High-risk industries</h2>
+    <div class="grid2">
+      <a class="card" href="https://accreditedinterchange.com/specialty-peptide-payment-processing?utm_source=start&utm_medium=link&utm_campaign=hub"><span class="t">RUO &amp; Peptides</span><span class="arr">&rsaquo;</span></a>
+      <a class="card" href="https://accreditedinterchange.com/match-list-merchant-account?utm_source=start&utm_medium=link&utm_campaign=hub"><span class="t">MATCH-Listed Businesses</span><span class="arr">&rsaquo;</span></a>
+      <a class="card" href="https://accreditedinterchange.com/cbd-merchant-account?utm_source=start&utm_medium=link&utm_campaign=hub"><span class="t">CBD &amp; Hemp</span><span class="arr">&rsaquo;</span></a>
+      <a class="card" href="https://accreditedinterchange.com/gaming-merchant-account?utm_source=start&utm_medium=link&utm_campaign=hub"><span class="t">Gaming</span><span class="arr">&rsaquo;</span></a>
+      <a class="card" href="https://accreditedinterchange.com/high-risk-industries?utm_source=start&utm_medium=link&utm_campaign=hub"><span class="t">All High-Risk Industries</span><span class="arr">&rsaquo;</span></a>
+      <a class="card" href="https://accreditedinterchange.com/blog?utm_source=start&utm_medium=link&utm_campaign=hub"><span class="t">Blog &amp; Guides</span><span class="arr">&rsaquo;</span></a>
+    </div>
+
+    <h2>Talk to us</h2>
+    <div class="contact">
+      <a href="tel:+16199956484">Call (619) 995-6484</a>
+      <a href="mailto:support@accreditedpci.com">Email us</a>
+    </div>
+
+    <footer>
+      <div class="stripe"><i></i><i></i></div>
+      &copy; Accredited Interchange, LLC &middot; <a href="https://accreditedinterchange.com/?utm_source=start&utm_medium=link&utm_campaign=hub">accreditedinterchange.com</a>
+    </footer>
+  </main>
+</div>

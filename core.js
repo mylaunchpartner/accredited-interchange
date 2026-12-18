@@ -23,7 +23,8 @@
     '/payroll-services': 'payroll', '/business-insurance': 'insurance',
     '/high-risk-merchant-account': 'high-risk-merchant-account', '/match-list-merchant-account': 'match-list-merchant-account',
     '/peptide-payment-processing': 'peptide-payment-processing', '/cbd-merchant-account': 'cbd-merchant-account',
-    '/gaming-merchant-account': 'gaming-merchant-account', '/high-risk-industries': 'high-risk-industries'
+    '/gaming-merchant-account': 'gaming-merchant-account', '/high-risk-industries': 'high-risk-industries',
+    '/start': 'start'
   };
   // High-risk landing pages share partials/landing.css and the form in partials/hr-form.html
   var LANDING = ['high-risk-merchant-account', 'match-list-merchant-account', 'peptide-payment-processing',
