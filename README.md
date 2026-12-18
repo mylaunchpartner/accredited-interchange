@@ -156,6 +156,6 @@ Layout matches starfipay.com; styling keeps Accredited's own identity: Space Gro
 ## Start here hub (Dec 18, 2026)
 accreditedinterchange.com/start: a link-in-bio style page like mlpgo.com, in Accredited branding (`pages/start.html`, data-page `start`). GHL website page "Start Here" (page builder `6CNylW4EJdyReqvSox7J`, path `/start`) holds the standard embed. No site header, so it works as a bio/QR link.
 - Two main buttons: **Book a merchant call** → /book-a-call-with-accredited, **Book a partner call** → /partner-call-with-accredited.
-- Then: payments, high-risk, payroll, insurance; high-risk industry pages; blog; call (619) 995-6484 and support@accreditedpci.com.
+- Then: payments, high-risk, payroll, insurance; high-risk industry pages; blog; call (928) 440-0677 (GHL "Accredited Main Line") and support@accreditedpci.com.
 - Every link carries `utm_source=start&utm_medium=link&utm_campaign=hub`.
 - SEO title "Accredited Interchange | Start Here", description set in the builder.
