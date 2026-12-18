@@ -149,3 +149,6 @@ Payroll page (`/payroll-services`, `pages/payroll.html`): `payroll-hero.jpg` ("S
 ## Design
 
 Layout matches starfipay.com; styling keeps Accredited's own identity: Space Grotesk headings, Inter body, brand colors from the Accredited design system: indigo `#4F46E5` for actions (hover `#3730A3`), ink `#141433` for dark bands, green `#16B866` for rules and payroll, mint `#3DDC84` for accents on dark (aligned Dec 11, 2026). Avoid pill labels above headings, colored words inside headlines, glow gradients, scroll-in animations and graph-paper backgrounds.
+
+## Favicon (Dec 18, 2026)
+`assets/favicon-192.png` (also 48/96/512 PNG and `favicon.ico`), the white logo mark, thickened to read at 16px, on navy (#0B1F44). Set as the Favicon URL in GHL in two places: the website "Accredited Interchange" (Settings > Website details > Favicon URL) and the blog site (Blogs > blog > ⋮ > Settings > Advanced settings > Favicon URL). The blog site was renamed "Accredited Interchange Blog" in the same screen. Before this, every page used GHL's default `stcdn.leadconnectorhq.com/funnel/icon/favicon.ico`, which is blank, so Google showed a globe. The separate funnels (book-a-call, partner call, intake and upload pages) still use GHL's default.
