@@ -167,3 +167,20 @@
     </footer>
   </main>
 </div>
+
+<script>
+/* Carry the visitor's own UTM tags (e.g. ?utm_source=instagram&utm_medium=bio from the IG bio link)
+   through to every link on this page, so the booking pages credit Instagram instead of "start".
+   With no UTMs on the URL, the links keep utm_source=start. */
+(function () {
+  var inc = new URLSearchParams(location.search), keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  if (!inc.get('utm_source')) return;
+  var links = document.querySelectorAll('.ai-start a[href*="utm_source=start"]');
+  for (var i = 0; i < links.length; i++) {
+    var u = new URL(links[i].href);
+    keys.forEach(function (k) { u.searchParams.delete(k); if (inc.get(k)) u.searchParams.set(k, inc.get(k)); });
+    if (!inc.get('utm_campaign')) u.searchParams.set('utm_campaign', 'start-hub');
+    links[i].href = u.toString();
+  }
+})();
+</script>
