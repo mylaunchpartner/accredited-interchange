@@ -158,4 +158,5 @@ accreditedinterchange.com/start: a link-in-bio style page like mlpgo.com, in Acc
 - Two main buttons: **Book a merchant call** → /book-a-call-with-accredited, **Book a partner call** → /partner-call-with-accredited.
 - Then: payments, high-risk, payroll, insurance; high-risk industry pages; blog; call (928) 440-0677 (GHL "Accredited Main Line") and support@accreditedpci.com.
 - Every link carries `utm_source=start&utm_medium=link&utm_campaign=hub`.
+- **Instagram bio link:** `https://accreditedinterchange.com/start?utm_source=instagram&utm_medium=bio`. A script on the page passes any incoming UTMs through to every link (adds `utm_campaign=start-hub` if none), so the booking pages credit Instagram, not "start". With no UTMs, links keep `utm_source=start`.
 - SEO title "Accredited Interchange | Start Here", description set in the builder.
