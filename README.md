@@ -152,3 +152,10 @@ Layout matches starfipay.com; styling keeps Accredited's own identity: Space Gro
 
 ## Favicon (Dec 18, 2026)
 `assets/favicon-192.png` (also 48/96/512 PNG and `favicon.ico`), the white logo mark, thickened to read at 16px, on navy (#0B1F44). Set as the Favicon URL in GHL in two places: the website "Accredited Interchange" (Settings > Website details > Favicon URL) and the blog site (Blogs > blog > ⋮ > Settings > Advanced settings > Favicon URL). The blog site was renamed "Accredited Interchange Blog" in the same screen. Before this, every page used GHL's default `stcdn.leadconnectorhq.com/funnel/icon/favicon.ico`, which is blank, so Google showed a globe. All 26 Accredited funnels were set the same day (Funnel > Settings > Favicon URL > Save). Standing rule (Samantha, Dec 18, 2026): every new Accredited website, blog or funnel gets this favicon. Not the Neesis Pay website. Details: accredited-docs claude/site-favicon.md.
+
+## Start here hub (Dec 18, 2026)
+accreditedinterchange.com/start: a link-in-bio style page like mlpgo.com, in Accredited branding (`pages/start.html`, data-page `start`). GHL website page "Start Here" (page builder `6CNylW4EJdyReqvSox7J`, path `/start`) holds the standard embed. No site header, so it works as a bio/QR link.
+- Two main buttons: **Book a merchant call** → /book-a-call-with-accredited, **Book a partner call** → /partner-call-with-accredited.
+- Then: payments, high-risk, payroll, insurance; high-risk industry pages; blog; call (619) 995-6484 and support@accreditedpci.com.
+- Every link carries `utm_source=start&utm_medium=link&utm_campaign=hub`.
+- SEO title "Accredited Interchange | Start Here", description set in the builder.
